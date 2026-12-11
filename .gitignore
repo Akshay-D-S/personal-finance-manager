@@ -1,0 +1,18 @@
+# Private financial data and source archives must never be published.
+Personal_Finance_Manager.xlsx
+*.zip
+/web-app/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Tooling output
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
