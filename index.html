@@ -1,50 +1,69 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
 <title>Personal Finance Manager – Entry</title>
 <style>
-:root{--navy:#1F2A44;--slate:#5B6B8C;--blue:#2F6DB5;--pale:#EAF0F8;--bg:#F3F4F6;--card:#fff;--line:#D9DEE7;--green:#1E7B4B;--red:#C0392B;--amber:#9A6700;--amberbg:#FFF0C7;--redbg:#FBE3E0;--greenbg:#DFF3E6;--text:#1c2433;--muted:#667085}
-@media (prefers-color-scheme:dark){:root{--bg:#10151f;--card:#18202e;--line:#2b3548;--text:#e8ecf4;--muted:#9aa6bd;--pale:#1f2c44;--navy:#0d1422}}
-*{box-sizing:border-box}html,body{margin:0}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);font-size:15px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
-header{background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:5}
-header h1{font-size:17px;margin:0 0 6px}
+:root{--navy:#07101d;--slate:#8ea0c0;--blue:#4c97ff;--cyan:#7af0ff;--pale:rgba(76,151,255,.14);--bg:#070b14;--card:rgba(14,24,42,.82);--line:rgba(140,186,255,.2);--green:#5eecc0;--red:#ff8b98;--amber:#f6d98a;--amberbg:rgba(240,193,74,.14);--redbg:rgba(255,107,122,.14);--greenbg:rgba(94,236,192,.14);--text:#e8eefc;--muted:#93a4c4}
+*{box-sizing:border-box}html{color-scheme:dark}html,body{margin:0}
+body{font-family:"Segoe UI",Roboto,system-ui,sans-serif;color:var(--text);font-size:15px;min-height:100vh;padding-bottom:calc(108px + env(safe-area-inset-bottom));background:radial-gradient(900px 420px at 100% -10%,rgba(76,151,255,.28),transparent 55%),radial-gradient(700px 380px at -10% 10%,rgba(122,240,255,.12),transparent 50%),linear-gradient(180deg,#070b14 0%,#0b1426 42%,#070b14 100%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 72%);z-index:0}
+header,main,.toast{position:relative;z-index:1}
+header{background:rgba(7,12,22,.78);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+header h1{font-size:17px;margin:0 0 8px;font-weight:650;letter-spacing:.02em}
+header h1 .small{color:var(--cyan);letter-spacing:.08em;text-transform:uppercase}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.15)}
-.pill.ok{background:#1E7B4B}.pill.warn{background:#9A6700}.pill.bad{background:#C0392B}
-button,.btn{font:inherit;border:0;border-radius:8px;padding:9px 14px;background:var(--blue);color:#fff;cursor:pointer}
-button.sec{background:transparent;border:1px solid var(--line);color:var(--text)}
-header button{padding:6px 10px;font-size:13px}header button.sec{border-color:rgba(255,255,255,.4);color:#fff}
-button:disabled{opacity:.5}
-main{max-width:760px;margin:0 auto;padding:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
-h2{font-size:16px;margin:0 0 10px;color:var(--navy)}@media (prefers-color-scheme:dark){h2{color:#cfe0ff}}
-label{display:block;font-size:12px;color:var(--muted);margin:10px 0 3px}
-input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
-input[type=number].big{font-size:24px;font-weight:bold;padding:12px}
+.pill{font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.pill.ok{background:var(--greenbg);color:var(--green);border-color:transparent}.pill.warn{background:var(--amberbg);color:var(--amber);border-color:transparent}.pill.bad{background:var(--redbg);color:var(--red);border-color:transparent}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:11px 14px;background:linear-gradient(180deg,#62a6ff,#2f74e6);color:#fff;cursor:pointer;font-weight:650;box-shadow:0 8px 22px rgba(47,116,230,.28)}
+button.sec{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);box-shadow:none}
+header button{padding:7px 11px;font-size:13px;box-shadow:none}header button.sec{border-color:rgba(255,255,255,.22);color:#fff}
+button:disabled{opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:linear-gradient(180deg,rgba(22,36,62,.94),rgba(10,18,34,.9));border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 16px 40px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06)}
+h2{font-size:16px;margin:0 0 10px;color:#d7e7ff;font-weight:650;letter-spacing:.03em}
+label{display:block;font-size:11px;color:var(--muted);margin:12px 0 4px;letter-spacing:.08em;text-transform:uppercase}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid rgba(140,186,255,.24);border-radius:12px;background:rgba(4,8,18,.72);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(122,240,255,.14)}
+input[type=number].big{font-size:28px;font-weight:700;padding:14px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+input[type=file]{padding:8px;color:var(--muted)}
+input[type=file]::file-selector-button{font:inherit;margin-right:10px;border:0;border-radius:10px;padding:8px 12px;background:linear-gradient(180deg,#62a6ff,#2f74e6);color:#fff;font-weight:650}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;background:var(--card);color:var(--text);border:1px solid var(--line)}
-.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;background:rgba(4,8,18,.55);color:var(--text);border:1px solid var(--line);box-shadow:none;font-weight:600}
+.seg button.on{background:linear-gradient(180deg,#62a6ff,#2f74e6);color:#fff;border-color:transparent}
 .seg.acc button{min-width:46%}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav button{flex:1;background:none;color:var(--muted);border-radius:0;padding:10px 2px;font-size:12px}
-nav button.on{color:var(--blue);font-weight:bold;border-top:3px solid var(--blue)}
-.hint{font-size:12px;color:var(--muted);margin-top:6px}
-.toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));background:#1E7B4B;color:#fff;padding:12px;border-radius:10px;z-index:9;display:none}
-.toast.err{background:#C0392B}
-.hide{display:none!important}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-td.n{text-align:right;white-space:nowrap}
-.tag{font-size:11px;padding:2px 7px;border-radius:99px}.in{background:var(--greenbg);color:var(--green)}.out{background:var(--redbg);color:var(--red)}.tr{background:var(--amberbg);color:var(--amber)}
+nav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;z-index:6;padding:4px;border-radius:18px;border:1px solid var(--line);background:rgba(8,14,26,.86);backdrop-filter:blur(18px);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+nav button{flex:1;background:none;color:var(--muted);border-radius:14px;padding:8px 2px;font-size:11px;font-weight:600;box-shadow:none;letter-spacing:.01em}
+nav button.on{color:#041018;background:linear-gradient(180deg,#9af6ff,#4c97ff);font-weight:750}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));background:#12382c;color:var(--green);padding:12px 14px;border-radius:14px;border:1px solid rgba(94,236,192,.35);z-index:9;display:none}
+.toast.err{background:#3a1820;color:var(--red);border-color:rgba(255,139,152,.4)}
+.modal{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(2,6,14,.72)}
+.modal-card{width:min(460px,100%);background:linear-gradient(180deg,rgba(28,40,68,.98),rgba(10,16,30,.98));border:1px solid rgba(255,139,152,.35);border-radius:18px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.modal-card p{margin:0 0 14px;line-height:1.45}
+button.danger{background:linear-gradient(180deg,#ff8b98,#c43b4d);box-shadow:0 8px 22px rgba(196,59,77,.3)}
+@media (min-width:700px){.modal{align-items:center}}
+.hide{display:none !important}
+.verdict{font-size:16px;line-height:1.45;margin:8px 0 12px;color:#d7e7ff}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px}.in{background:var(--greenbg);color:var(--green)}.out{background:var(--redbg);color:var(--red)}.tr{background:var(--amberbg);color:var(--amber)}
 .scroll{overflow-x:auto}
 .grid input,.grid select{padding:6px;font-size:13px;min-width:90px}
-details summary{cursor:pointer;color:var(--blue);margin-top:10px}
-.warn{background:var(--amberbg);color:var(--amber);padding:10px;border-radius:8px;font-size:13px;margin-bottom:10px}
+details summary{cursor:pointer;color:var(--cyan);margin-top:10px}
+.warn{background:var(--amberbg);color:var(--amber);padding:10px;border-radius:12px;font-size:13px;margin-bottom:10px;border:1px solid rgba(240,193,74,.28)}
+.conflict{background:var(--redbg);color:var(--red);padding:10px;border-radius:12px;margin-bottom:10px;border:1px solid rgba(255,139,152,.3)}
+.conflict p{margin:0 0 8px}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.bak{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.bak .small{flex:1}
+.acct-row{border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;background:rgba(4,8,18,.35)}
 .small{font-size:12px;color:var(--muted)}
 ol{padding-left:18px;margin:6px 0}li{margin:4px 0}
 </style></head><body>
 <header>
- <h1>💰 Personal Finance Manager <span class="small" style="color:#cbd5e1">· data entry</span></h1>
+ <h1>Personal Finance Manager <span class="small">· your ledger</span></h1>
  <div class="bar">
   <span class="pill" id="pMode">No workbook</span><span class="pill" id="pPend" style="display:none"></span>
   <span style="flex:1"></span>
@@ -52,27 +71,34 @@ ol{padding-left:18px;margin:6px 0}li{margin:4px 0}
  </div>
 </header>
 <main>
-<section id="t-add">
+<section id="t-home">
+ <div class="card"><h2>Create your expense manager</h2>
+  <div id="legacyBox" class="warn hide"></div>
+  <p class="hint" id="homeIntro">Add each account you use. One savings account produces one sheet. A credit card produces a different sheet, with its limit and due day. You can download that Excel file, edit it in Excel, or keep entering transactions here.</p>
+  <div id="homeAccounts"></div>
+  <div class="row-btns"><button type="button" class="sec" id="btnAddAcctRow">Add another account</button><button type="button" id="btnCreateLedger">Create my Excel</button></div>
+ </div>
+ <div class="card"><h2>I already have the file</h2>
+  <label>Open an Excel file this app created</label><input type="file" id="homeFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+  <div class="hint">Daily updates can sync that file through Google Drive on the Data tab. Otherwise open the file from this device whenever you want to continue.</div>
+ </div>
+</section>
+
+<section id="t-add" class="hide">
  <div class="card"><h2 id="addTitle">Add transaction</h2>
   <div id="editBanner" class="warn hide"></div>
   <label>Account</label><div class="seg acc" id="addAcct"></div>
   <div class="row2"><div><label>Date</label><input type="date" id="fDate"></div>
-   <div><label>Type</label><div class="seg" id="fType"></div></div></div>
+   <div id="typeWrap"><label>Type</label><div class="seg" id="fType"></div></div></div>
   <label>Amount (₹)</label><input type="number" class="big" id="fAmt" inputmode="decimal" step="0.01" min="0" placeholder="0.00">
-  <label>Category</label><select id="fCat"></select>
-  <label>Description / remarks</label><input id="fDesc" placeholder="e.g. Rice & dal">
+  <div id="catWrap"><label>Category</label><select id="fCat"></select></div>
+  <div id="postureWrap"><label>Need or want</label><div class="seg" id="fPosture"></div></div>
+  <label>Description / remarks</label><input id="fDesc" placeholder="e.g. Rice &amp; dal">
   <div class="row2"><div><label>Payment method</label><select id="fPay"></select></div>
-   <div id="linkWrap" class="hide"><label id="linkLbl">Linked loan / goal</label><select id="fLink"></select></div></div>
-  <details id="more"><summary>More details</summary>
-   <div class="row2"><div><label>Subcategory</label><input id="fSub" list="dlSub" placeholder="optional"><datalist id="dlSub"></datalist></div>
-    <div><label>Reference / UPI ID</label><input id="fRef"></div></div>
-   <div class="row2"><div><label>Expense classification</label><select id="fClass"><option value="">Default for category</option><option>Need</option><option>Want</option><option>Financial Commitment</option></select></div>
-    <div><label>Expense nature</label><select id="fNat"><option value="">Default for category</option><option>Fixed</option><option>Variable</option><option>One-Time</option><option>Recurring</option></select></div></div>
-   <div class="row2"><div><label>Transfer ID (only for transfers)</label><input id="fTid"></div><div><label>Notes</label><input id="fNotes"></div></div>
-   <div id="linkMore" class="hide"></div>
-  </details>
+   <div><label>Reference / UPI ID</label><input id="fRef"></div></div>
+  <label>Notes</label><input id="fNotes">
   <div style="display:flex;gap:8px;margin-top:14px"><button id="btnSave" style="flex:1">Save entry</button><button class="sec hide" id="btnCancelEdit">Cancel edit</button></div>
-  <div class="hint" id="addHint">Moving money between accounts or paying a card bill? Use the <b>Transfer</b> tab – it writes both sides at once.</div>
+  <div class="hint" id="addHint">A need is rent or groceries. A want is something you could skip. Paying a card bill from a bank account belongs on Move.</div>
  </div>
 </section>
 
@@ -100,6 +126,31 @@ ol{padding-left:18px;margin:6px 0}li{margin:4px 0}
  </div>
 </section>
 
+<section id="t-month" class="hide">
+ <div class="card"><h2>The month</h2>
+  <label>Month</label><input type="month" id="monthPick">
+  <p id="monthSentence" class="verdict"></p>
+  <div id="monthFigs"></div>
+  <label>I intend to keep (₹)</label><input type="number" id="keepTarget" step="0.01" min="0" placeholder="optional">
+  <button type="button" id="btnKeep" style="width:100%;margin-top:12px">Save what I intend to keep</button>
+  <div class="hint">Kept is money that came in, minus everyday spending, minus EMIs, SIPs, premiums, and tax. Transfers and card payments are not spending.</div>
+ </div>
+ <div class="card"><h2>This financial year</h2>
+  <p id="fySentence" class="verdict"></p>
+  <div id="fyFigs"></div>
+ </div>
+ <div class="card"><h2>What you have and what you owe</h2>
+  <div id="netFigs"></div>
+  <h2 style="margin-top:16px">Holdings and loans</h2>
+  <div id="holdList"></div>
+  <label>Name</label><input id="holdName" placeholder="EPF, a fund, gold, a home loan">
+  <label>Kind</label><select id="holdKind"><option value="asset">Something I have</option><option value="loan">Something I still owe</option></select>
+  <div class="row2"><div><label>Amount (₹)</label><input type="number" id="holdAmt" step="0.01" min="0"></div><div><label>True on</label><input type="date" id="holdDate"></div></div>
+  <button type="button" id="btnHold" style="width:100%;margin-top:12px">Save this amount</button>
+  <div class="hint">A holding older than 45 days is marked stale. There are no live prices. An EMI you already paid is an entry. The amount you still owe is a loan here.</div>
+ </div>
+</section>
+
 <section id="t-hist" class="hide">
  <div class="card"><h2>History &amp; corrections</h2>
   <div class="seg acc" id="hiAcct"></div>
@@ -118,34 +169,69 @@ ol{padding-left:18px;margin:6px 0}li{margin:4px 0}
  </div>
 </section>
 
+<section id="t-accts" class="hide">
+ <div class="card"><h2>Accounts in this file</h2>
+  <div id="acctList"></div>
+  <h2 style="margin-top:16px">Add an account</h2>
+  <label>Name</label><input id="acctName" placeholder="e.g. Axis Credit Card">
+  <label>Type</label><select id="acctType"><option value="savings">Savings</option><option value="current">Current</option><option value="credit">Credit card</option></select>
+  <label id="acctOpenLbl">Opening balance (₹)</label><input type="number" id="acctOpen" step="0.01">
+  <label>This balance was true on</label><input type="date" id="acctAsOf">
+  <div id="acctCredit" class="hide">
+   <label>Credit limit (₹)</label><input type="number" id="acctLimit" step="0.01">
+   <div class="row2"><div><label>Statement day</label><input type="number" id="acctStmt" min="1" max="31"></div><div><label>Payment due day</label><input type="number" id="acctDue" min="1" max="31"></div></div>
+  </div>
+  <button type="button" id="btnAcctAdd" style="width:100%;margin-top:12px">Add account to the Excel file</button>
+  <div class="hint">Adding an account adds a sheet. Removing an account removes that sheet and its entries. Download Excel afterwards to take the new file with you.</div>
+ </div>
+</section>
+
 <section id="t-data" class="hide">
  <div class="card"><h2>Workbook</h2>
   <div id="dataInfo" class="hint"></div>
-  <label>Load your Excel workbook (Personal_Finance_Manager.xlsx)</label><input type="file" id="fileIn" accept=".xlsx">
-  <div class="hint">Your entries are written straight into this workbook (formulas, charts and formatting stay intact). A working copy is kept in this browser; use <b>Download Excel</b> any time to get the file with every entry in it.</div>
-  <button class="sec" id="btnReset" style="margin-top:10px">Forget local copy &amp; pending entries</button>
+  <div id="mergeBox" class="hide"></div>
+  <label>Open an Excel file this app created</label><input type="file" id="fileIn" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+  <div class="hint">The app builds the workbook from your accounts. <b>Download Excel</b> is the file with every transaction so far. When Drive sync is on, that download waits until sync finishes. <b>Download backup file</b> saves this device even if sync has not finished.</div>
+  <button class="sec" id="btnReset" type="button" style="margin-top:10px">Forget local copy &amp; pending entries</button>
+ </div>
+ <div class="card"><h2>Backup and restore</h2>
+  <div class="hint">A backup is a full copy of the workbook on this device. Nothing is uploaded. The app also saves one automatically before it replaces a copy. Clearing this browser deletes these backups, so download a file you can keep.</div>
+  <div class="row-btns"><button id="btnBackup" type="button">Back up now</button><button class="sec" id="btnBackupDl" type="button">Download backup file</button></div>
+  <div id="backupList"></div>
+  <label>Restore from an Excel file</label><input type="file" id="fileRestore" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
  </div>
  <div class="card"><h2>Google Drive sync (optional)</h2>
+  <div id="syncConflict" class="conflict hide"></div>
   <div class="warn">Keep the file as an <b>.xlsx in Drive</b> – do not “Open with Google Sheets” and save as a Sheet, or charts and formulas will be lost. Excel recalculates totals when you open the downloaded file.</div>
-  <label>Google OAuth Client ID</label><input id="drClient" placeholder="123456789-abc.apps.googleusercontent.com">
-  <label>Drive file link or ID of Personal_Finance_Manager.xlsx</label><input id="drFile" placeholder="https://drive.google.com/file/d/…/view">
+  <label>Google OAuth Client ID</label><input id="drClient" autocomplete="off" spellcheck="false" placeholder="123456789-abc.apps.googleusercontent.com">
+  <label>API key for the file picker</label><input id="drKey" autocomplete="off" spellcheck="false" placeholder="AIza…">
+  <label>Workbook chosen in Drive</label><input id="drFile" autocomplete="off" spellcheck="false" placeholder="Chosen file id, or a Drive link">
+  <div class="hint">Google is asked only for <b>drive.file</b>: the one workbook you choose here, not the rest of Drive. The sign-in token stays in memory and is dropped when this tab closes.</div>
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="drAuto" style="width:auto"> Auto-sync a few seconds after each entry</label>
-  <div style="display:flex;gap:8px;margin-top:10px"><button id="btnDrConnect" style="flex:1">Connect &amp; pull latest</button><button class="sec" id="btnDrOff">Disconnect</button></div>
-  <details><summary>How to set this up (5 minutes, one time)</summary>
+  <div class="row-btns"><button id="btnDrPick" type="button">Choose workbook in Drive</button><button id="btnDrConnect" type="button">Connect &amp; pull latest</button><button class="sec" id="btnDrOff" type="button">Disconnect</button></div>
+  <details><summary>How to set this up (one time)</summary>
    <ol>
-    <li>Upload <b>Personal_Finance_Manager.xlsx</b> to Google Drive (keep it as .xlsx). Copy its link.</li>
-    <li>Go to <b>console.cloud.google.com</b> → create a project → <b>APIs &amp; Services → Library → enable “Google Drive API”</b>.</li>
-    <li><b>OAuth consent screen</b>: External, add your own Google account as a <b>Test user</b>.</li>
-    <li><b>Credentials → Create credentials → OAuth client ID → Web application</b>. Under “Authorized JavaScript origins” add the exact address where you host this page (e.g. https://yourname.github.io). Copy the Client ID here.</li>
-    <li>Paste the file link above and press <b>Connect</b>. Google will warn the app is unverified – that is normal for your own private app (Advanced → continue).</li>
+    <li>Create your ledger in the app and upload that downloaded <b>.xlsx</b> to Google Drive. Keep it as Excel.</li>
+    <li>In Google Cloud Console, create a project and enable <b>Google Drive API</b> and <b>Google Picker API</b>.</li>
+    <li>OAuth consent screen: External. Add your Google account as a test user. Do not add the full Drive scope. This app requests <b>drive.file</b> only (a non-restricted scope, which is what a public app is allowed to ship).</li>
+    <li>Create an OAuth client ID → Web application. Under Authorized JavaScript origins, add the exact address of this page (https, or http://localhost).</li>
+    <li>Create an API key, restrict it to this site’s address, and limit it to the Picker API. Paste it above. It only opens the file chooser. Do not commit it to git.</li>
+    <li>Paste the Client ID, then press <b>Choose workbook in Drive</b>. If this app previously had access to all of Drive, revoke it at myaccount.google.com/permissions and connect again.</li>
    </ol>
-   <div class="small">The page talks to Google directly from your browser – no server of mine is involved. Access tokens last ~1 hour; if one expires, press Sync once to re-authorise. Browsers need an https address (or localhost) for Google sign-in.</div>
+   <div class="small">The page talks to Google from your browser. There is no app server. Sign-in needs https or localhost. Build 0.2.0.</div>
   </details>
  </div>
 </section>
 </main>
 <div class="toast" id="toast"></div>
-<nav id="nav"><button data-t="add" class="on">➕<br>Add</button><button data-t="tr">⇄<br>Transfer</button><button data-t="me">📅<br>Month-end</button><button data-t="hist">🧾<br>History</button><button data-t="set">⚙<br>Setup</button><button data-t="data">☁<br>Data</button></nav>
+<div id="confirmBox" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+ <div class="modal-card" id="confirmCard" tabindex="-1">
+  <h2 id="confirmTitle">Confirm</h2>
+  <p id="confirmBody"></p>
+  <div class="row-btns"><button type="button" class="sec" id="confirmCancel">Cancel</button><button type="button" class="danger" id="confirmOk">Delete</button></div>
+ </div>
+</div>
+<nav id="nav"><button data-t="home" class="on">🏠<br>Start</button><button data-t="month">◉<br>Month</button><button data-t="add">➕<br>Add</button><button data-t="tr">⇄<br>Move</button><button data-t="hist">🧾<br>History</button><button data-t="accts">🏦<br>Accounts</button><button data-t="data">☁<br>Data</button></nav>
 
 <script>/*!
 
@@ -315,8 +401,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>const CFG={"pos": {"alerts": 24, "cf": 29, "cards": 59, "cat": 82, "inc": 137, "bud": 155, "trend": 190, "daily": 226, "health": 266, "groups": 280, "fixed": 289, "obs": 315, "val": 329, "close": 342, "yearly": 369, "recur": 388, "bills": 408, "loans": 433, "invest": 467, "ef": 499, "goals": 519, "nw": 535, "settings": 557, "exp_first": 572, "inc_first": 604, "sub_first": 620, "guide": 715}, "cells": {"SelMonthName": "B4", "SelYear": "C4", "PeriodType": "D4", "FYSel": "F4", "SelMonthNum": "X2", "SelMK": "X3", "FYStartYear": "X4", "PeriodIdx": "X5", "P_Start": "X6", "P_End": "X7", "P_N": "X8", "P_StartDate": "X9", "P_EndDate": "X10", "PrevMK": "X11", "MonthStart": "X12", "MonthEnd": "X13", "DaysInMonth": "X14", "DaysElapsedP": "X15", "DaysElapsedM": "X16", "MK_First": "X17", "MK_Last": "X18", "CompYear": "X19", "MonthOpenC": "X20", "MonthCloseC": "X21", "MS_Inc": "X38", "MS_Cons": "X39", "MS_Int": "X40", "MS_Ntx": "X41", "MP_Inc": "X42", "MP_Cons": "X43", "MP_Int": "X44", "MP_Ntx": "X45", "MY_Inc": "X46", "K_1": "B9", "K_2": "D9", "K_3": "G9", "K_4": "J9", "K_5": "M9", "K_6": "P9", "K_7": "B13", "K_8": "D13", "K_9": "G13", "K_10": "J13", "K_11": "M13", "K_12": "P13", "K_13": "B17", "K_14": "D17", "K_15": "G17", "K_16": "J17", "K_17": "M17", "K_18": "P17", "K_19": "B21", "K_20": "D21", "K_21": "G21", "K_NetSav": "D13", "K_NetCash": "G13", "K_SavRate": "B17", "CF_Open_S": "C32", "CF_Open_I": "E32", "CF_Open_CA": "G32", "CF_Open_CB": "I32", "CF_Open_C": "K32", "CF_Inc_S": "C33", "CF_Inc_I": "E33", "CF_Inc_CA": "G33", "CF_Inc_CB": "I33", "CF_Inc_C": "K33", "CF_Cons_S": "C34", "CF_Cons_I": "E34", "CF_Cons_CA": "G34", "CF_Cons_CB": "I34", "CF_Cons_C": "K34", "CF_Prin_S": "C35", "CF_Prin_I": "E35", "CF_Prin_CA": "G35", "CF_Prin_CB": "I35", "CF_Prin_C": "K35", "CF_Int_S": "C36", "CF_Int_I": "E36", "CF_Int_CA": "G36", "CF_Int_CB": "I36", "CF_Int_C": "K36", "CF_Inv_S": "C37", "CF_Inv_I": "E37", "CF_Inv_CA": "G37", "CF_Inv_CB": "I37", "CF_Inv_C": "K37", "CF_TIn_S": "C38", "CF_TIn_I": "E38", "CF_TIn_CA": "G38", "CF_TIn_CB": "I38", "CF_TIn_C": "K38", "CF_TOut_S": "C39", "CF_TOut_I": "E39", "CF_TOut_CA": "G39", "CF_TOut_CB": "I39", "CF_TOut_C": "K39", "CF_Close_S": "C40", "CF_Close_I": "E40", "CF_Close_CA": "G40", "CF_Close_CB": "I40", "CF_Close_C": "K40", "Card_Out_1": "F62", "Card_Out_2": "F63", "Card_Out_Total": "F64", "Card_Spend_Total": "I64", "Cat_Total": "C116", "Top_Name1": "B120", "Top_Amt1": "C120", "Top_Pct1": "D120", "Inc_Avg": "O140", "Bud_Total": "C188", "Bud_Util": "X60", "CompYearInput": "C192", "Day_AvgSpend": "X50", "NoSpendDays": "X51", "HE_Amt": "X52", "HE_Desc": "X55", "Grp_Want": "D284", "Grp_Need": "D283", "FV_FixedPct": "Q292", "FV_VarPct": "Q293", "Val_Total": "F340", "Val_Unmatched": "F338", "KS_Status_S": "I346", "KS_Status_I": "I347", "KS_Status_CA": "I348", "KS_Status_CB": "I349", "KS_Ready": "C352", "Loan_Out": "N444", "Loan_EMI": "H444", "Loan_PrinTot": "L444", "Loan_IntTot": "M444", "EF_Target": "C501", "EF_Manual": "C502", "EF_Monthly": "C503", "EF_Date": "C504", "EF_Name": "C505", "EF_Ledger": "C506", "EF_Cur": "C507", "EF_Rem": "C508", "EF_Pct": "C509", "EF_Est": "C510", "EF_Need": "C511", "EF_Ess": "C512", "EF_3": "C513", "EF_6": "C514", "EF_12": "C515", "EF_Cov": "C516", "NW_Bank": "C538", "NW_Cash": "C539", "NW_FD": "C540", "NW_Inv": "C541", "NW_Gold": "C542", "NW_OA": "C543", "NW_Loans": "C547", "NW_OL": "C548", "NW_CCauto": "C549", "NW_CC": "C550", "NW_OLi": "C551", "StartYear": "C560", "LargeTxn": "C561", "NearLimit": "C562", "UnusualMult": "C563", "AsOfOverride": "C564", "AsOf": "C565", "T_Need": "C566", "T_Want": "C567", "T_Save": "C568", "TransferCat": "C617"}};</script>
+<script src="src/drive-policy.js"></script>
+<script src="src/ledger.js"></script>
 <script>(function () {
 'use strict';
+/* Local-first ledger. Cell values are never written as HTML.
+   Drive sees one chosen file (drive.file). Tokens stay in memory.
+   A backup is taken before a copy is replaced. Phase 2+ screens
+   (dashboard, budgets, React shell) sit on top of this contract. */
 const $ = id => document.getElementById(id);
 const P = CFG.pos, C = CFG.cells;
 const ACCS = [['SBI', 'SBI Account'], ['ICI', 'ICICI Account'], ['ICC', 'ICICI Credit Card'], ['AXC', 'Axis Credit Card']];
@@ -325,25 +417,187 @@ const isCard = k => k === 'ICC' || k === 'AXC';
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const ld = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+try { sessionStorage.removeItem('pfm_tok'); sessionStorage.removeItem('pfm_tokexp'); } catch (e) {}
 const S = { buf: null, wb: null, L: null, ent: {}, pending: ld('pfm_pending', []), drive: ld('pfm_drive', {}), meta: ld('pfm_meta', {}),
-            tok: sessionStorage.getItem('pfm_tok'), tokExp: +sessionStorage.getItem('pfm_tokexp') || 0, editing: null, busy: false, timer: null,
+            tok: null, tokExp: 0, editing: null, busy: false, timer: null, conflict: null,
             acct: 'SBI', type: 'Expense', meAcct: 'SBI', hiAcct: 'SBI', q: Promise.resolve() };
 const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const persist = () => { localStorage.setItem('pfm_pending', JSON.stringify(S.pending)); localStorage.setItem('pfm_drive', JSON.stringify(S.drive)); localStorage.setItem('pfm_meta', JSON.stringify(S.meta)); };
 const inr = n => '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const enqueue = fn => { const p = S.q.then(fn); S.q = p.catch(() => {}); return p; };
+let queueDepth = 0;
+const enqueue = fn => {
+  const p = S.q.then(async () => { queueDepth++; try { return await fn(); } finally { queueDepth--; } });
+  S.q = p.catch(() => {});
+  return p;
+};
 function toast(m, err) { const t = $('toast'); t.textContent = m; t.className = 'toast' + (err ? ' err' : ''); t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', err ? 6000 : 2800); }
+function askConfirm(opts) {
+  return new Promise(resolve => {
+    const box = $('confirmBox');
+    $('confirmTitle').textContent = opts.title;
+    $('confirmBody').textContent = opts.body;
+    $('confirmOk').textContent = opts.ok || 'Delete';
+    box.classList.remove('hide');
+    let settled = false;
+    const done = (yes) => {
+      if (settled) return;
+      settled = true;
+      box.classList.add('hide');
+      box.onclick = null;
+      $('confirmOk').onclick = null;
+      $('confirmCancel').onclick = null;
+      document.removeEventListener('keydown', onKey);
+      resolve(!!yes);
+    };
+    const onKey = (e) => { if (e.key === 'Escape') done(false); };
+    document.addEventListener('keydown', onKey);
+    $('confirmCancel').onclick = () => done(false);
+    $('confirmOk').onclick = () => done(true);
+    box.onclick = (e) => { if (e.target === box) done(false); };
+    $('confirmCard').focus();
+  });
+}
+function node(tag, props) {
+  const n = document.createElement(tag);
+  if (props) Object.keys(props).forEach(k => {
+    if (k === 'class') n.className = props[k];
+    else if (k === 'text') n.textContent = props[k] == null ? '' : String(props[k]);
+    else if (props[k] != null) n.setAttribute(k, props[k]);
+  });
+  return n;
+}
 
 /* ---------- storage ---------- */
-const idb = () => new Promise((res, rej) => { const r = indexedDB.open('pfm', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-async function kvGet(k) { try { const d = await idb(); return await new Promise(r => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => r(q.result); q.onerror = () => r(null); }); } catch (e) { return null; } }
-async function kvSet(k, v) { try { const d = await idb(); await new Promise((r, j) => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = r; t.onerror = j; }); } catch (e) { console.warn(e); } }
-async function kvDel(k) { try { const d = await idb(); d.transaction('kv', 'readwrite').objectStore('kv').delete(k); } catch (e) {} }
+const idb = () => new Promise((res, rej) => {
+  const r = indexedDB.open('pfm', 2);
+  r.onupgradeneeded = () => {
+    const db = r.result;
+    if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+    if (!db.objectStoreNames.contains('backups')) db.createObjectStore('backups', { keyPath: 'id', autoIncrement: true });
+  };
+  r.onsuccess = () => res(r.result);
+  r.onerror = () => rej(r.error);
+});
+function idbReq(req) { return new Promise((res, rej) => { req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); }); }
+async function kvGet(k) { try { const d = await idb(); return await idbReq(d.transaction('kv').objectStore('kv').get(k)); } catch (e) { return null; } }
+async function kvSet(k, v) { try { const d = await idb(); const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); await new Promise((res, rej) => { t.oncomplete = res; t.onerror = () => rej(t.error); }); } catch (e) { console.warn(e); } }
+async function kvDel(k) { try { const d = await idb(); const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').delete(k); await new Promise((res, rej) => { t.oncomplete = res; t.onerror = () => rej(t.error); }); } catch (e) {} }
+async function listBackups() {
+  const d = await idb();
+  const rows = await idbReq(d.transaction('backups').objectStore('backups').getAll());
+  return (rows || []).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+}
+async function pruneBackups(keep) {
+  const rows = await listBackups();
+  const drop = rows.slice(keep);
+  if (!drop.length) return;
+  const d = await idb();
+  await new Promise((res, rej) => {
+    const t = d.transaction('backups', 'readwrite');
+    drop.forEach(rec => t.objectStore('backups').delete(rec.id));
+    t.oncomplete = res; t.onerror = () => rej(t.error);
+  });
+}
+async function saveBackup(reason) {
+  if (!S.buf) return null;
+  try { return await writeBackup(reason); }
+  catch (e) { throw new Error('Could not save a local backup, so nothing was replaced. ' + ((e && e.message) || '')); }
+}
+async function writeBackup(reason) {
+  const d = await idb();
+  const rec = { at: new Date().toISOString(), name: S.meta.name || 'Personal_Finance_Manager.xlsx', reason: reason || 'manual', bytes: S.buf.byteLength, pending: S.pending.length, buf: S.buf.slice(0) };
+  await new Promise((res, rej) => {
+    const t = d.transaction('backups', 'readwrite');
+    t.objectStore('backups').add(rec);
+    t.oncomplete = res; t.onerror = () => rej(t.error);
+  });
+  await pruneBackups(5);
+  try { await renderBackups(); } catch (e) { console.warn(e); }
+  return rec;
+}
+async function getBackup(id) {
+  const d = await idb();
+  return idbReq(d.transaction('backups').objectStore('backups').get(id));
+}
+function downloadBuf(buf, filename) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buf], { type: MIME }));
+  a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+function backupFilename(date) { return 'Personal_Finance_Manager-backup-' + PFMPolicy.backupStamp(date || new Date()) + '.xlsx'; }
+async function renderBackups() {
+  const host = $('backupList'); if (!host) return;
+  host.replaceChildren();
+  let rows = [];
+  try { rows = await listBackups(); } catch (e) { host.textContent = 'Backups are not available in this browser.'; return; }
+  if (!rows.length) { host.appendChild(node('p', { class: 'hint', text: 'No backups on this device yet.' })); return; }
+  rows.forEach(rec => {
+    const row = node('div', { class: 'bak' });
+    const when = new Date(rec.at);
+    const label = (isNaN(when.getTime()) ? rec.at : when.toLocaleString()) + ' · ' + Math.max(1, Math.round((rec.bytes || 0) / 1024)) + ' KB · ' + (rec.reason || 'backup') + (rec.pending ? ' · ' + rec.pending + ' waiting' : '');
+    const info = node('div', { class: 'small', text: label });
+    const dl = node('button', { type: 'button', class: 'sec', text: 'Download' });
+    const restore = node('button', { type: 'button', class: 'sec', text: 'Restore' });
+    dl.onclick = () => downloadBuf(rec.buf, backupFilename(when));
+    restore.onclick = () => restoreBackup(rec.id);
+    row.append(info, dl, restore);
+    host.appendChild(row);
+  });
+}
+async function restoreBackup(id) {
+  const rec = await getBackup(id);
+  if (!rec || !rec.buf) return toast('That backup is no longer on this device.', true);
+  if (!await askConfirm({ title: 'Restore this backup?', body: 'Replace the working copy with the backup from ' + new Date(rec.at).toLocaleString() + '. The current copy is saved as a backup first.', ok: 'Restore' })) return;
+  try {
+    if (S.buf) await saveBackup('before restore');
+    S.pending = []; S.meta.offlineEdits = true; S.meta.needsPull = false; S.conflict = null; persist();
+    await setBase(rec.buf, rec.name);
+    toast('Backup restored on this device. It is not on Google Drive until you sync.');
+  } catch (e) { toast(e.message || 'Could not restore that backup.', true); }
+}
 
 /* ---------- workbook state ---------- */
+async function bufToLedger(buf) {
+  let zip;
+  try { zip = await JSZip.loadAsync(buf); }
+  catch (e) { throw new Error('That file is not an Excel workbook.'); }
+  const files = {};
+  const names = Object.keys(zip.files);
+  for (let i = 0; i < names.length; i++) { if (!zip.files[names[i]].dir) files[names[i]] = await zip.files[names[i]].async('string'); }
+  return PFMLedger.fromZipFiles(files);
+}
+async function ledgerToBuf(model) {
+  const zip = new JSZip();
+  const files = PFMLedger.toZipFiles(model);
+  Object.keys(files).forEach(n => zip.file(n, files[n]));
+  return zip.generateAsync({ type: 'arraybuffer', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+}
+async function persistLedger() {
+  S.buf = await ledgerToBuf(S.ledger);
+  if (driveOn()) S.meta.localAhead = true;
+  else S.meta.offlineEdits = true;
+  await kvSet('base', S.buf);
+  await kvSet('ledger', S.ledger);
+  persist(); status(); renderHome();
+  if (driveOn() && S.drive.auto && !S.conflict) schedule();
+}
+async function adoptLedger(model, name) {
+  const buf = await ledgerToBuf(model);
+  S.ledger = model; S.buf = buf; S.legacyBuf = null; S.wb = null; S.L = null; S.pending = [];
+  S.meta.name = name || 'Expense_Manager.xlsx';
+  S.meta.offlineEdits = true; S.meta.localAhead = false; S.conflict = null;
+  await kvSet('base', buf); await kvSet('ledger', model);
+  persist(); refreshAll();
+}
 async function setBase(buf, name, save) {
-  S.buf = buf; S.wb = await PFM.open(buf); S.L = await PFM.readLists(S.wb, CFG); PFM.release(S.wb); S.ent = {};
-  if (name) S.meta.name = name; if (save !== false) await kvSet('base', buf); persist(); refreshAll();
+  const model = await bufToLedger(buf);
+  S.ledger = model; S.buf = buf; S.legacyBuf = null; S.wb = null; S.L = null; S.ent = {};
+  if (name) S.meta.name = name;
+  if (save !== false) { await kvSet('base', buf); await kvSet('ledger', model); }
+  S.meta.needsPull = false;
+  persist(); refreshAll();
 }
 const entries = async k => { if (!S.ent[k]) { S.ent[k] = await PFM.readEntries(S.wb, k); PFM.release(S.wb); } return S.ent[k]; };
 const driveOn = () => !!(S.drive.on && S.drive.client && S.drive.file);
@@ -357,136 +611,397 @@ function commit(ops) {
   return enqueue(async () => {
     if (!S.wb) throw new Error('Load your Excel workbook first (Data tab).');
     const r = await applyLocal(ops);
-    if (driveOn()) { S.pending.push(...ops); persist(); status(); if (S.drive.auto) schedule(); }
-    else { persist(); status(); }
+    if (driveOn()) S.pending.push(...ops);
+    else S.meta.offlineEdits = true;
+    persist(); status();
+    if (driveOn() && S.drive.auto && !S.conflict) schedule();
     return r;
   });
 }
-function schedule() { clearTimeout(S.timer); S.timer = setTimeout(() => syncDrive(false), 6000); }
+function schedule() { clearTimeout(S.timer); S.timer = setTimeout(() => { if (!S.conflict) syncDrive(false); }, 6000); }
 
 /* ---------- Google Drive ---------- */
-const fileId = () => { const m = (S.drive.file || '').match(/[-\w]{25,}/); return m ? m[0] : ''; };
+const fileId = () => PFMPolicy.fileId(S.drive.file);
+function dropToken() { S.tok = null; S.tokExp = 0; try { sessionStorage.removeItem('pfm_tok'); sessionStorage.removeItem('pfm_tokexp'); } catch (e) {} }
 function loadGIS() { return new Promise((res, rej) => { if (window.google && google.accounts && google.accounts.oauth2) return res(); const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.onload = res; s.onerror = () => rej(new Error('Could not load Google sign-in (check your connection).')); document.head.appendChild(s); }); }
-async function getToken(manual) {
-  if (S.tok && Date.now() < S.tokExp - 60000) return S.tok;
-  if (!manual) throw new Error('SIGNIN');
-  await loadGIS();
+function loadGapiPicker() {
   return new Promise((res, rej) => {
-    const tc = google.accounts.oauth2.initTokenClient({ client_id: S.drive.client, scope: 'https://www.googleapis.com/auth/drive',
-      callback: r => { if (r.error) rej(new Error(r.error_description || r.error)); else { S.tok = r.access_token; S.tokExp = Date.now() + (r.expires_in || 3600) * 1000; sessionStorage.setItem('pfm_tok', S.tok); sessionStorage.setItem('pfm_tokexp', S.tokExp); res(S.tok); } },
-      error_callback: e => rej(new Error(e.message || e.type || 'Sign-in cancelled')) });
-    tc.requestAccessToken({ prompt: S.tok ? '' : 'consent' });
+    const ready = () => gapi.load('picker', { callback: res, onerror: () => rej(new Error('Could not load Google Picker.')) });
+    if (window.gapi && gapi.load) return ready();
+    const s = document.createElement('script');
+    s.src = 'https://apis.google.com/js/api.js';
+    s.onload = ready;
+    s.onerror = () => rej(new Error('Could not load Google Picker (check your connection).'));
+    document.head.appendChild(s);
   });
 }
-async function dFetch(url, tok, opt) { const r = await fetch(url, Object.assign({ headers: { Authorization: 'Bearer ' + tok } }, opt)); if (!r.ok) { let t = ''; try { t = (await r.text()).slice(0, 200); } catch (e) {} throw new Error('Drive error ' + r.status + (r.status === 404 ? ' – file not found or not shared with this account' : '') + ' ' + t); } return r; }
-async function syncDrive(manual) {
+async function getToken(manual, forceConsent) {
+  const fresh = S.tok && Date.now() < S.tokExp - 60000;
+  if (fresh && !forceConsent) return S.tok;
+  if (!manual) throw new Error('SIGNIN');
+  if (!S.drive.client) throw new Error('Enter the OAuth Client ID first.');
+  await loadGIS();
+  return new Promise((res, rej) => {
+    let tc;
+    try {
+      tc = google.accounts.oauth2.initTokenClient({
+        client_id: S.drive.client,
+        scope: PFMPolicy.DRIVE_SCOPE,
+        callback: r => {
+          if (r.error) rej(new Error(r.error_description || r.error));
+          else { S.tok = r.access_token; S.tokExp = Date.now() + (r.expires_in || 3600) * 1000; res(S.tok); }
+        },
+        error_callback: e => rej(new Error((e && (e.message || e.type)) || 'Sign-in cancelled'))
+      });
+      tc.requestAccessToken({ prompt: (forceConsent || !fresh) ? 'consent' : '' });
+    } catch (e) { rej(e); }
+  });
+}
+async function dFetch(url, tok, opt) {
+  const r = await fetch(url, Object.assign({ headers: { Authorization: 'Bearer ' + tok } }, opt));
+  if (!r.ok) { let t = ''; try { t = await r.text(); } catch (e) {} const err = new Error(PFMPolicy.driveErrorMessage(r.status, t)); err.status = r.status; throw err; }
+  return r;
+}
+async function driveMeta(id, tok) {
+  const res = await dFetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?fields=modifiedTime,name,md5Checksum,mimeType', tok);
+  const etag = res.headers.get('ETag') || res.headers.get('etag') || '';
+  return { meta: await res.json(), etag };
+}
+async function driveUpload(id, tok, buf, etag) {
+  const url = 'https://www.googleapis.com/upload/drive/v3/files/' + encodeURIComponent(id);
+  if (buf.byteLength < 5 * 1024 * 1024) {
+    const headers = { Authorization: 'Bearer ' + tok, 'Content-Type': MIME };
+    if (etag) headers['If-Match'] = etag;
+    return fetch(url + '?uploadType=media', { method: 'PATCH', headers, body: buf });
+  }
+  const headers = { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': MIME, 'X-Upload-Content-Length': String(buf.byteLength) };
+  if (etag) headers['If-Match'] = etag;
+  const init = await fetch(url + '?uploadType=resumable', { method: 'PATCH', headers, body: JSON.stringify({ mimeType: MIME }) });
+  if (!init.ok) return init;
+  const loc = init.headers.get('Location');
+  if (!loc) throw new Error('Drive did not start the upload. Tap Sync to try again.');
+  return fetch(loc, { method: 'PUT', headers: { 'Content-Type': MIME }, body: buf });
+}
+async function assertUpload(res) {
+  if (res.ok) return;
+  let t = ''; try { t = await res.text(); } catch (e) {}
+  const err = new Error(PFMPolicy.driveErrorMessage(res.status, t)); err.status = res.status; throw err;
+}
+function rememberRemote(id, meta) {
+  S.meta.syncedFileId = id;
+  S.meta.remoteModified = meta.modifiedTime || '';
+  S.meta.remoteMd5 = meta.md5Checksum || '';
+  S.meta.synced = new Date().toISOString();
+  if (meta.name) S.meta.name = meta.name;
+  S.meta.offlineEdits = false;
+  S.meta.localAhead = false;
+  S.meta.needsPull = false;
+  S.conflict = null;
+}
+function hideConflict() { S.conflict = null; const box = $('syncConflict'); if (box) { box.classList.add('hide'); box.replaceChildren(); } }
+function showConflict() {
+  const box = $('syncConflict'); if (!box || !S.conflict) return;
+  box.classList.remove('hide'); box.replaceChildren();
+  const waiting = S.pending.length;
+  box.appendChild(node('p', { text: 'This device and Google Drive have different copies. Changes made on this device while sync was off, or by loading a file, are not merged automatically.' }));
+  box.appendChild(node('p', { text: 'Drive file: ' + (S.conflict.name || 'workbook') + (S.conflict.modified ? ' · updated ' + new Date(S.conflict.modified).toLocaleString() : '') + '. Waiting entries on this device: ' + waiting + '.' }));
+  if (waiting) box.appendChild(node('p', { text: 'Choose Keep this device if those waiting entries should survive. Keep Drive removes them from the working copy after a backup is saved.' }));
+  const row = node('div', { class: 'row-btns' });
+  const keep = node('button', { type: 'button', text: 'Keep this device' });
+  const use = node('button', { type: 'button', class: 'sec', text: 'Keep Drive' });
+  const later = node('button', { type: 'button', class: 'sec', text: 'Decide later' });
+  keep.onclick = () => syncDrive(true, 'upload-local');
+  use.onclick = () => syncDrive(true, 'use-remote');
+  later.onclick = () => { box.classList.add('hide'); toast('Sync is paused until you choose a copy on the Data tab.', true); };
+  row.append(keep, use, later);
+  box.appendChild(row);
+  box.appendChild(node('p', { class: 'small', text: 'A backup of this device is saved either way. “Keep this device” replaces the Drive file. “Keep Drive” replaces the workbook on this device.' }));
+  status();
+}
+async function pullRemote(id, tok, reason) {
+  if (S.buf) await saveBackup(reason);
+  const buf = await (await dFetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?alt=media', tok)).arrayBuffer();
+  const model = await bufToLedger(buf);
+  const done = await driveMeta(id, tok);
+  S.ledger = model; S.buf = buf; S.legacyBuf = null; S.wb = null; S.L = null; S.pending = [];
+  rememberRemote(id, done.meta);
+  await kvSet('base', buf); await kvSet('ledger', model);
+  persist(); refreshAll(); hideConflict();
+}
+async function runSync(manual, choice) {
+  const id = fileId();
+  if (!id) throw new Error('Choose the workbook in Drive, or paste its file link.');
+  const tok = await getToken(!!manual, false);
+  const first = await driveMeta(id, tok);
+  const meta = first.meta;
+  if (meta.mimeType && meta.mimeType.indexOf('vnd.google-apps.spreadsheet') >= 0) throw new Error('That Drive file is a Google Sheet, not an .xlsx workbook. Keep the Excel file and choose it again.');
+  const remoteChanged = !!(S.meta.syncedFileId === id && S.meta.remoteModified && meta.modifiedTime && meta.modifiedTime !== S.meta.remoteModified);
+  if (PFMPolicy.needsCopyChoice({ hasLocal: !!S.buf, offlineEdits: !!(S.meta.offlineEdits || (S.meta.localAhead && remoteChanged)), syncedFileId: S.meta.syncedFileId || '', targetFileId: id, choice: choice || '' })) {
+    S.conflict = { name: meta.name, modified: meta.modifiedTime };
+    showConflict();
+    toast('Google Drive needs a decision. Open the Data tab and choose which copy to keep.', true);
+    return;
+  }
+  if (choice === 'use-remote') { await pullRemote(id, tok, 'before using Drive copy'); toast('Replaced this device with the Drive copy. The previous copy is in Backups.'); return; }
+  if (choice === 'upload-local') {
+    if (!S.buf) throw new Error('No workbook on this device to upload.');
+    await saveBackup('before replacing Drive file');
+    await assertUpload(await driveUpload(id, tok, S.buf, ''));
+    S.pending = [];
+    try { const again = await driveMeta(id, tok); rememberRemote(id, again.meta); }
+    catch (e) { S.meta.syncedFileId = id; S.meta.offlineEdits = false; S.meta.needsPull = true; S.meta.remoteModified = ''; }
+    persist(); hideConflict(); status();
+    toast('Uploaded this device’s workbook to Drive.');
+    return;
+  }
+  const sameFile = S.meta.syncedFileId === id;
+  if (S.ledger) {
+    if (S.meta.localAhead && sameFile && !remoteChanged) {
+      const up = await driveUpload(id, tok, S.buf, first.etag);
+      if (up.status === 412 || up.status === 409) throw new Error('The Drive file changed while saving. Open Data and choose which copy to keep.');
+      await assertUpload(up);
+      try { const again = await driveMeta(id, tok); rememberRemote(id, again.meta); }
+      catch (e) { S.meta.syncedFileId = id; S.meta.offlineEdits = false; S.meta.localAhead = false; S.meta.needsPull = true; S.meta.remoteModified = ''; }
+      persist(); hideConflict(); toast('Synced with Google Drive ✓'); return;
+    }
+    if (!S.meta.offlineEdits && !S.meta.localAhead && (remoteChanged || !sameFile || S.meta.needsPull)) {
+      await pullRemote(id, tok, 'before pulling Drive copy'); toast('Brought in the latest Drive copy.'); return;
+    }
+    if (manual) toast('Drive is already up to date.');
+    return;
+  }
+  if (!S.pending.length && !remoteChanged && !S.meta.needsPull && sameFile && S.wb) { if (manual) toast('Drive is already up to date.'); return; }
+  if (!S.pending.length) { await pullRemote(id, tok, 'before pulling Drive copy'); toast('Brought in the latest Drive copy.'); return; }
+  if (remoteChanged && S.buf) await saveBackup('before merging Drive changes');
+  let synced = false, sawConflict = false;
+  const waiting = S.pending.length;
+  for (let attempt = 0; attempt < 3 && !synced; attempt++) {
+    const snap = await driveMeta(id, tok);
+    const buf = await (await dFetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?alt=media', tok)).arrayBuffer();
+    const wb = await PFM.open(buf);
+    await PFM.applyOps(wb, S.pending, CFG);
+    const out = await PFM.save(wb);
+    const mid = await driveMeta(id, tok);
+    if (mid.meta.modifiedTime !== snap.meta.modifiedTime) { sawConflict = true; continue; }
+    const up = await driveUpload(id, tok, out, snap.etag);
+    if (up.status === 412 || up.status === 409) { sawConflict = true; continue; }
+    await assertUpload(up);
+    S.pending = []; persist();
+    let doneMeta = snap.meta;
+    try { doneMeta = (await driveMeta(id, tok)).meta; rememberRemote(id, doneMeta); }
+    catch (e) { S.meta.needsPull = true; S.meta.remoteModified = ''; S.meta.syncedFileId = id; }
+    persist();
+    try { await setBase(out, doneMeta.name); }
+    catch (e) { S.meta.needsPull = true; S.meta.remoteModified = ''; persist(); throw new Error('Drive was updated, but this device could not reload the workbook. Tap Sync to pull it. ' + e.message); }
+    synced = true;
+    if (remoteChanged) toast('Synced. Drive had changed, so ' + waiting + ' waiting entr' + (waiting === 1 ? 'y was' : 'ies were') + ' applied on top. If another device edited the same rows, check History.', true);
+    else toast('Synced with Google Drive ✓');
+  }
+  if (!synced) throw new Error(sawConflict
+    ? 'Could not save to Drive because the file kept changing on another device. Your entries are still on this device (' + S.pending.length + ' waiting). Tap Sync to try again.'
+    : 'Sync did not finish. Your entries are still on this device.');
+}
+async function syncDrive(manual, choice) {
   if (!driveOn()) return;
   clearTimeout(S.timer);
   return enqueue(async () => {
     S.busy = true; status();
-    try {
-      const tok = await getToken(manual), id = fileId();
-      for (let attempt = 0; attempt < 3; attempt++) {
-        const m1 = await (await dFetch(`https://www.googleapis.com/drive/v3/files/${id}?fields=modifiedTime,name`, tok)).json();
-        const buf = await (await dFetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`, tok)).arrayBuffer();
-        let out = buf;
-        if (S.pending.length) {
-          const wb = await PFM.open(buf); await PFM.applyOps(wb, S.pending, CFG); out = await PFM.save(wb);
-          const m2 = await (await dFetch(`https://www.googleapis.com/drive/v3/files/${id}?fields=modifiedTime`, tok)).json();
-          if (m2.modifiedTime !== m1.modifiedTime) continue;
-          await dFetch(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, tok, { method: 'PATCH', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': MIME }, body: out });
-          S.pending = [];
-        }
-        S.meta.name = m1.name; S.meta.synced = new Date().toISOString(); persist();
-        await setBase(out, m1.name);
-        toast('Synced with Google Drive ✓'); break;
-      }
-    } catch (e) { if (e.message === 'SIGNIN') toast('Drive sign-in expired – tap ⟳ Sync to re-authorise.', true); else toast(e.message, true); }
+    try { await runSync(manual, choice); }
+    catch (e) { if (e.message === 'SIGNIN') toast('Drive sign-in expired – tap ⟳ Sync to sign in again.', true); else toast(e.message || 'Sync failed.', true); }
     S.busy = false; status();
   });
+}
+function readDriveForm() {
+  S.drive.client = $('drClient').value.trim();
+  S.drive.file = $('drFile').value.trim();
+  S.drive.key = $('drKey').value.trim();
+  S.drive.auto = $('drAuto').checked;
+}
+async function chooseDriveFile() {
+  readDriveForm(); persist();
+  if (location.protocol === 'file:') throw new Error('Google sign-in needs https or localhost, not a file opened from the disk.');
+  if (!S.drive.client) throw new Error('Enter the OAuth Client ID first.');
+  if (!S.drive.client.endsWith('.apps.googleusercontent.com')) throw new Error('That Client ID should end in .apps.googleusercontent.com.');
+  if (!S.drive.key) throw new Error('Enter the API key so you can choose one workbook without granting access to all of Drive.');
+  const tok = await getToken(true, true);
+  await loadGapiPicker();
+  const doc = await new Promise(resolve => {
+    let done = false;
+    const finish = v => { if (!done) { done = true; resolve(v); } };
+    const sheets = new google.picker.DocsView(google.picker.ViewId.DOCS).setMimeTypes(MIME);
+    const any = new google.picker.DocsView(google.picker.ViewId.DOCS);
+    const picker = new google.picker.PickerBuilder()
+      .setAppId(S.drive.client.split('-')[0])
+      .setOAuthToken(tok)
+      .setDeveloperKey(S.drive.key)
+      .setOrigin(location.protocol + '//' + location.host)
+      .addView(sheets)
+      .addView(any)
+      .setCallback(data => {
+        if (data.action === google.picker.Action.PICKED) finish(data.docs && data.docs[0]);
+        else if (data.action === google.picker.Action.CANCEL) finish(null);
+      })
+      .build();
+    picker.setVisible(true);
+  });
+  if (!doc) return;
+  $('drFile').value = doc.id;
+  S.drive.file = doc.id;
+  S.drive.on = true;
+  persist(); status();
+  toast('Selected “' + (doc.name || 'workbook') + '”.');
+  await syncDrive(true);
 }
 
 /* ---------- header status ---------- */
 function status() {
   const m = $('pMode'), p = $('pPend');
-  if (!S.wb) { m.textContent = 'No workbook loaded'; m.className = 'pill bad'; }
-  else if (driveOn()) { m.textContent = S.busy ? 'Drive: syncing…' : (S.pending.length ? 'Drive: not yet synced' : 'Drive: up to date'); m.className = 'pill ' + (S.busy ? '' : (S.pending.length ? 'warn' : 'ok')); }
+  if (!S.ledger) { m.textContent = S.legacyBuf ? 'Older workbook saved' : 'No ledger yet'; m.className = 'pill bad'; }
+  else if (S.conflict) { m.textContent = 'Drive: choose a copy'; m.className = 'pill bad'; }
+  else if (driveOn()) { const dirty = S.pending.length || S.meta.localAhead || S.meta.offlineEdits; m.textContent = S.busy ? 'Drive: syncing…' : (dirty ? 'Drive: not yet synced' : 'Drive: up to date'); m.className = 'pill ' + (S.busy ? '' : (dirty ? 'warn' : 'ok')); }
   else { m.textContent = 'Local copy' + (S.meta.name ? ' · ' + S.meta.name : ''); m.className = 'pill ok'; }
   p.style.display = S.pending.length ? '' : 'none'; p.textContent = S.pending.length + ' entr' + (S.pending.length === 1 ? 'y' : 'ies') + ' waiting';
   $('btnSync').style.display = driveOn() ? '' : 'none';
-  $('dataInfo').textContent = S.wb ? ('Working copy: ' + (S.meta.name || 'workbook') + (S.meta.synced ? ' · last Drive sync ' + new Date(S.meta.synced).toLocaleString() : '') + '.') : 'No workbook loaded yet.';
+  $('dataInfo').textContent = S.ledger ? ('Ledger: ' + S.ledger.accounts.length + ' account' + (S.ledger.accounts.length === 1 ? '' : 's') + ' · ' + S.ledger.txns.length + ' entries' + (S.meta.synced ? ' · last Drive sync ' + new Date(S.meta.synced).toLocaleString() : '') + '.') : (S.legacyBuf ? 'An older fixed workbook is still stored on this device. Download it from the Start tab, then create a new ledger.' : 'No ledger yet. Create one on the Start tab, or open an Excel file this app generated.');
 }
 
 /* ---------- UI helpers ---------- */
-function seg(id, items, cur, cb) { const el = $(id); el.innerHTML = ''; items.forEach(([v, l]) => { const b = document.createElement('button'); b.textContent = l; b.className = v === cur ? 'on' : ''; b.type = 'button'; b.onclick = () => { cb(v); seg(id, items, v, cb); }; el.appendChild(b); }); }
-function fillSel(el, arr, cur, blank) { el = typeof el === 'string' ? $(el) : el; el.innerHTML = ''; if (blank !== undefined) { const o = document.createElement('option'); o.value = ''; o.textContent = blank; el.appendChild(o); } (arr || []).forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; el.appendChild(o); }); if (cur !== undefined && cur !== null) { if (cur !== '' && ![...el.options].some(o => o.value === cur)) { const o = document.createElement('option'); o.value = cur; o.textContent = cur; el.appendChild(o); } el.value = cur; } }
-const accItems = () => ACCS.map(a => [a[0], a[1]]);
+function seg(id, items, cur, cb) { const el = $(id); el.replaceChildren(); items.forEach(([v, l]) => { const b = document.createElement('button'); b.textContent = l; b.className = v === cur ? 'on' : ''; b.type = 'button'; b.onclick = () => { cb(v); seg(id, items, v, cb); }; el.appendChild(b); }); }
+function fillSel(el, arr, cur, blank) { el = typeof el === 'string' ? $(el) : el; el.replaceChildren(); if (blank !== undefined) { const o = document.createElement('option'); o.value = ''; o.textContent = blank; el.appendChild(o); } (arr || []).forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; el.appendChild(o); }); if (cur !== undefined && cur !== null) { if (cur !== '' && ![...el.options].some(o => o.value === cur)) { const o = document.createElement('option'); o.value = cur; o.textContent = cur; el.appendChild(o); } el.value = cur; } }
+const accItems = () => S.ledger ? S.ledger.accounts.map(a => [a.id, a.name]) : [];
 
 /* ---------- Add transaction ---------- */
-function typeItems() { const c = isCard(S.acct); const it = [['Expense', c ? 'Purchase' : 'Expense'], ['Income', c ? 'Refund / Cashback' : 'Income']]; if (S.editing && /Transfer/.test(S.type)) it.push([S.type, S.type]); return it; }
-function treat() { const cat = $('fCat').value; return S.type === 'Expense' ? (S.L && S.L.treat[cat]) || '' : ''; }
-function refreshLink() {
-  const t = treat(), L = S.L || { loans: [], goals: [] }; let opts, rel = true, lbl = 'Linked loan / goal';
-  if (t === 'Loan Principal' || t === 'Loan Interest') { opts = L.loans; lbl = 'Which loan?'; }
-  else if (t === 'Investment' || t === 'Savings') { opts = ['Emergency Fund'].concat(L.goals); lbl = 'Which goal?'; }
-  else { opts = L.loans.concat(['Emergency Fund'], L.goals); rel = false; }
-  const cur = $('fLink').value; fillSel('fLink', opts, cur, '— none —');
-  $('linkWrap').classList.toggle('hide', !(rel || $('more').open)); $('linkLbl').textContent = lbl;
-  $('addHint').innerHTML = (t === 'Loan Principal' || t === 'Loan Interest') ? 'Log principal and interest as <b>two entries</b> and pick the loan.' : (t === 'Investment' ? 'Tip: put the type (SIP, Mutual Funds…) in <b>More details → Subcategory</b>.' : 'Moving money between accounts or paying a card bill? Use the <b>Transfer</b> tab – it writes both sides at once.');
+function currentAccount() { return S.ledger && S.ledger.accounts.find(a => a.id === S.acct); }
+function typeItems() {
+  const account = currentAccount();
+  const types = PFMLedger.typesFor(account ? account.type : 'savings').filter(t => t.indexOf('Transfer') !== 0);
+  const labels = { Expense: account && account.type === 'credit' ? 'Purchase' : 'Expense', Income: 'Income', Refund: 'Refund', Payment: 'Payment' };
+  const it = types.map(t => [t, labels[t] || t]);
+  if (S.editing && /Transfer/.test(S.type)) it.push([S.type, S.type]);
+  return it;
 }
-function refreshCats(cur) { const L = S.L || { expCats: [], incCats: [] }; fillSel('fCat', S.type === 'Income' ? L.incCats : (S.type === 'Expense' ? L.expCats : []), cur === undefined ? '' : cur, '— select category —'); refreshLink(); }
+function isCommitCat(name) {
+  return (PFMLedger.COMMIT_CATS || []).some(c => c.toLowerCase() === String(name || '').trim().toLowerCase());
+}
+function applyChoice() {
+  const cat = $('fCat').value;
+  if (S.type === 'Payment') S.job = 'move';
+  else if (S.type === 'Expense' && isCommitCat(cat)) S.job = 'commit';
+  else S.job = 'live';
+  const payment = S.type === 'Payment';
+  $('catWrap').classList.toggle('hide', payment);
+  $('typeWrap').classList.remove('hide');
+  $('postureWrap').classList.toggle('hide', S.job !== 'live' || S.type === 'Income' || payment);
+  if (S.job === 'live' && (S.type === 'Expense' || S.type === 'Refund') && S.posture !== 'need' && S.posture !== 'want') S.posture = 'need';
+  seg('fPosture', [['need', 'Need'], ['want', 'Want']], S.posture || 'need', v => { S.posture = v; });
+  setAddHint();
+}
+function setAddHint() {
+  const h = $('addHint'), bold = text => { const b = document.createElement('b'); b.textContent = text; return b; };
+  h.replaceChildren();
+  if (S.type === 'Payment') h.append('This records a payment on the card alone. To pay the bill from a bank account, use ', bold('Move'), '.');
+  else if (S.job === 'commit') h.append('EMI, SIP, premium, and tax leave the account. They stay separate from everyday spending.');
+  else if (S.type === 'Income') h.append('Salary, interest, and other money that came in.');
+  else if (S.type === 'Refund') h.append('Money that came back. It reduces what you spent.');
+  else h.append('A ', bold('need'), ' is rent, groceries, or a bill you had to pay. A ', bold('want'), ' is something you could have skipped.');
+}
+function refreshCats(cur) {
+  const el = $('fCat');
+  const cats = (S.ledger && S.ledger.categories) || { expense: [], income: [] };
+  el.replaceChildren();
+  const blank = document.createElement('option');
+  blank.value = '';
+  blank.textContent = '— choose —';
+  el.appendChild(blank);
+  const add = (parent, values) => values.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; parent.appendChild(o); });
+  if (S.type === 'Income') add(el, cats.income || []);
+  else if (S.type !== 'Payment') {
+    const everyday = document.createElement('optgroup');
+    everyday.label = 'Everyday';
+    add(everyday, cats.expense || []);
+    el.appendChild(everyday);
+    if (S.type === 'Expense') {
+      const promised = document.createElement('optgroup');
+      promised.label = 'EMI, SIP, premium, tax';
+      add(promised, PFMLedger.COMMIT_CATS);
+      el.appendChild(promised);
+    }
+  }
+  if (cur) {
+    if (![...el.options].some(o => o.value === cur)) { const o = document.createElement('option'); o.value = cur; o.textContent = cur; el.appendChild(o); }
+    el.value = cur;
+  }
+  applyChoice();
+}
 function initAdd() {
-  seg('addAcct', accItems(), S.acct, v => { S.acct = v; seg('fType', typeItems(), S.type, setType); });
+  if (!S.ledger || !S.ledger.accounts.length) return;
+  if (!S.ledger.accounts.some(a => a.id === S.acct)) S.acct = S.ledger.accounts[0].id;
+  if (!S.job) S.job = 'live';
+  if (!S.posture) S.posture = 'need';
+  seg('addAcct', accItems(), S.acct, v => { S.acct = v; const account = S.ledger.accounts.find(a => a.id === v); if (account && PFMLedger.typesFor(account.type).indexOf(S.type) < 0) S.type = 'Expense'; seg('fType', typeItems(), S.type, setType); });
   seg('fType', typeItems(), S.type, setType);
   if (!$('fDate').value) $('fDate').value = today();
-  const L = S.L || { pays: [], subs: [], invCats: [] };
-  fillSel('fPay', L.pays, $('fPay').value, '— method —'); fillSel('trPay', L.pays, $('trPay').value, '— method —');
-  const dl = $('dlSub'); dl.innerHTML = ''; [...new Set(L.subs.concat(L.invCats))].forEach(v => { const o = document.createElement('option'); o.value = v; dl.appendChild(o); });
+  fillSel('fPay', S.ledger.categories.methods, $('fPay').value, '— method —');
+  fillSel('trPay', S.ledger.categories.methods, $('trPay').value, '— method —');
   refreshCats($('fCat').value);
 }
 function setType(v) { S.type = v; refreshCats(''); }
-$('fCat').onchange = refreshLink; $('more').addEventListener('toggle', refreshLink);
-function resetForm() { ['fAmt', 'fDesc', 'fSub', 'fRef', 'fTid', 'fNotes'].forEach(i => $(i).value = ''); $('fClass').value = ''; $('fNat').value = ''; $('fPay').value = ''; $('fLink').value = ''; refreshCats(''); S.editing = null; $('editBanner').classList.add('hide'); $('btnCancelEdit').classList.add('hide'); $('addTitle').textContent = 'Add transaction'; seg('fType', typeItems(), S.type, setType); }
+$('fCat').onchange = applyChoice;
+function resetForm() { ['fAmt', 'fDesc', 'fRef', 'fNotes'].forEach(i => $(i).value = ''); $('fPay').value = ''; refreshCats(''); S.editing = null; S.job = 'live'; S.posture = 'need'; $('editBanner').classList.add('hide'); $('btnCancelEdit').classList.add('hide'); $('addTitle').textContent = 'Add transaction'; seg('fType', typeItems(), S.type, setType); }
 $('btnCancelEdit').onclick = resetForm;
 $('btnSave').onclick = async () => {
-  const amt = parseFloat($('fAmt').value), date = $('fDate').value;
-  if (!date) return toast('Pick a date.', true);
-  if (!(amt > 0)) return toast('Enter an amount greater than 0.', true);
-  if (!$('fCat').value && S.type !== 'Transfer In' && S.type !== 'Transfer Out' && !confirm('No category selected – save anyway? (It will be flagged in the workbook.)')) return;
-  const v = { B: PFM.toSerial(date), C: S.type, D: $('fCat').value || null, E: $('fSub').value.trim() || null, F: $('fClass').value || null, G: $('fNat').value || null,
-              H: $('fDesc').value.trim() || null, I: Math.round(amt * 100) / 100, J: $('fRef').value.trim() || null, K: $('fTid').value.trim() || null,
-              L: $('fPay').value || null, M: $('fLink').value || null, O: $('fNotes').value.trim() || null };
+  if (!S.ledger) return toast('Create your ledger on the Start tab first.', true);
+  const account = currentAccount();
+  if (!account) return toast('Choose an account.', true);
   const b = $('btnSave'); b.disabled = true;
-  try { const r = await commit([{ k: 'tx', acct: S.acct, row: S.editing ? S.editing.row : null, vals: v }]); toast('Saved to ' + nameOf(S.acct) + ' · row ' + r[0].row + ' ✓'); resetForm(); histRender(); }
-  catch (e) { toast(e.message, true); } b.disabled = false;
+  try {
+    const category = S.type === 'Payment' ? '' : $('fCat').value;
+    const job = S.type === 'Payment' ? 'move' : (S.type === 'Expense' && isCommitCat(category) ? 'commit' : 'live');
+    const spec = { accountId: account.id, date: $('fDate').value, type: job === 'commit' ? 'Expense' : S.type, job: job, posture: job === 'live' ? (S.posture || '') : '', amount: $('fAmt').value, category: category, description: $('fDesc').value.trim(), method: $('fPay').value, reference: $('fRef').value.trim(), notes: $('fNotes').value.trim() };
+    S.ledger = S.editing ? PFMLedger.updateTxn(S.ledger, S.editing.id, spec) : PFMLedger.addTxn(S.ledger, spec);
+    await persistLedger();
+    toast('Saved to ' + account.name + ' ✓'); resetForm(); histRender();
+  } catch (e) { toast(e.message, true); }
+  b.disabled = false;
 };
 
 /* ---------- Transfer ---------- */
 function initTr() {
-  const names = ACCS.map(a => a[1]);
-  fillSel('trFrom', names, $('trFrom').value || names[0]); fillSel('trTo', names, $('trTo').value || names[1]);
+  if (!S.ledger || S.ledger.accounts.length < 2) return;
+  const names = S.ledger.accounts.map(a => a.name);
+  fillSel('trFrom', names, $('trFrom').value || names[0]); fillSel('trTo', names, $('trTo').value || names[1] || names[0]);
   if (!$('trDate').value) $('trDate').value = today();
+  fillSel('trPay', S.ledger.categories.methods, $('trPay').value, '— method —');
+  if (S.pay) {
+    if (S.pay.from) $('trFrom').value = S.pay.from;
+    if (S.pay.to) $('trTo').value = S.pay.to;
+    if (S.pay.amount != null) $('trAmt').value = S.pay.amount;
+    if (S.pay.description) $('trDesc').value = S.pay.description;
+    S.pay = null;
+  }
 }
 $('btnTr').onclick = async () => {
-  const f = ACCS.find(a => a[1] === $('trFrom').value)[0], t = ACCS.find(a => a[1] === $('trTo').value)[0], amt = parseFloat($('trAmt').value), date = $('trDate').value;
-  if (f === t) return toast('Choose two different accounts.', true); if (!date) return toast('Pick a date.', true); if (!(amt > 0)) return toast('Enter an amount greater than 0.', true);
-  const tid = 'TRF-' + date.replace(/-/g, '').slice(2) + '-' + Math.random().toString(36).slice(2, 5).toUpperCase(), a = Math.round(amt * 100) / 100;
-  const desc = $('trDesc').value.trim(), base = { B: PFM.toSerial(date), I: a, K: tid, L: $('trPay').value || null, J: $('trRef').value.trim() || null };
+  if (!S.ledger) return toast('Create your ledger on the Start tab first.', true);
+  const from = S.ledger.accounts.find(a => a.name === $('trFrom').value);
+  const to = S.ledger.accounts.find(a => a.name === $('trTo').value);
   const b = $('btnTr'); b.disabled = true;
   try {
-    const r = await commit([{ k: 'tx', acct: f, vals: Object.assign({ C: 'Transfer Out', H: desc || 'Transfer to ' + nameOf(t) }, base) }, { k: 'tx', acct: t, vals: Object.assign({ C: 'Transfer In', H: desc || (isCard(t) ? 'Card bill payment from ' : 'Transfer from ') + nameOf(f) }, base) }]);
-    toast('Transfer saved (' + tid + ') – rows ' + r[0].row + ' / ' + r[1].row + ' ✓'); $('trAmt').value = ''; $('trDesc').value = ''; $('trRef').value = ''; histRender();
-  } catch (e) { toast(e.message, true); } b.disabled = false;
+    S.ledger = PFMLedger.addTransfer(S.ledger, { fromId: from && from.id, toId: to && to.id, date: $('trDate').value, amount: $('trAmt').value, description: $('trDesc').value.trim(), method: $('trPay').value, reference: $('trRef').value.trim() });
+    await persistLedger();
+    toast('Transfer saved on both accounts ✓'); $('trAmt').value = ''; $('trDesc').value = ''; $('trRef').value = ''; histRender();
+  } catch (e) { toast(e.message, true); }
+  b.disabled = false;
 };
 
 /* ---------- Month-end ---------- */
 function meRow() { return PFM.FIRST_ROW + ((+$('meYear').value) - S.L.startYear) * 12 + (+$('meMonth').value) - 1; }
 async function meLoad() {
-  if (!S.wb) return; const r = meRow(), sh = S.meAcct;
+  if (!S.wb || !S.L) return; const r = meRow(), sh = S.meAcct;
   const c = isCard(sh);
   $('meOvLbl').textContent = c ? 'Opening outstanding override (₹ owed) – leave blank to carry forward' : 'Opening balance override (₹) – leave blank to carry forward';
   $('meActLbl').textContent = c ? 'Actual outstanding per card statement (₹)' : 'Actual bank balance (₹)';
-  const cells = await enqueue(async () => { const o = await PFM.readCells(S.wb, nameOf(sh), (col, row) => row === r && ['V', 'AI', 'AJ', 'AK', 'AN'].includes(col)); PFM.release(S.wb); return o; });
+  const read = async () => { const o = await PFM.readCells(S.wb, nameOf(sh), (col, row) => row === r && ['V', 'AI', 'AJ', 'AK', 'AN'].includes(col)); PFM.release(S.wb); return o; };
+  const cells = await (queueDepth > 0 ? read() : enqueue(read));
   $('meOv').value = cells['V' + r] ?? ''; $('meAct').value = cells['AI' + r] ?? ''; $('meDate').value = typeof cells['AJ' + r] === 'number' ? PFM.fromSerial(cells['AJ' + r]) : ''; $('meRem').value = cells['AK' + r] ?? ''; $('meSt').value = cells['AN' + r] ?? '';
 }
 function initMe() {
@@ -505,33 +1020,58 @@ $('btnMe').onclick = async () => {
 
 /* ---------- History ---------- */
 async function histRender() {
-  if (!S.wb || $('t-hist').classList.contains('hide')) return;
+  if (!S.ledger || $('t-hist').classList.contains('hide')) return;
+  if (!S.ledger.accounts.some(a => a.id === S.hiAcct)) S.hiAcct = S.ledger.accounts[0].id;
   seg('hiAcct', accItems(), S.hiAcct, v => { S.hiAcct = v; histRender(); });
-  const k = S.hiAcct, tbl = $('hiTbl'); tbl.innerHTML = '<tr><td>Loading…</td></tr>';
-  let list = await enqueue(() => entries(k));
+  const account = S.ledger.accounts.find(a => a.id === S.hiAcct);
   const mo = $('hiMonth').value, q = $('hiQ').value.trim().toLowerCase();
-  list = list.filter(e => typeof e.B === 'number' || e.I).filter(e => !mo || (typeof e.B === 'number' && PFM.fromSerial(e.B).slice(0, 7) === mo)).filter(e => !q || ((e.H || '') + ' ' + (e.D || '') + ' ' + (e.E || '')).toLowerCase().includes(q));
-  list.sort((a, b) => (b.B || 0) - (a.B || 0) || b.row - a.row);
-  let inc = 0, exp = 0, tr = 0; list.forEach(e => { if (e.C === 'Income') inc += +e.I || 0; else if (e.C === 'Expense') exp += +e.I || 0; else tr += +e.I || 0; });
-  $('hiTot').textContent = list.length + ' entries · Income ' + inr(inc) + ' · Expenses ' + inr(exp) + ' · Transfers ' + inr(tr) + ' (as entered; the workbook computes the balances).';
-  tbl.innerHTML = '<tr><th>Date</th><th>Details</th><th class="n">Amount</th><th></th></tr>';
-  list.slice(0, 200).forEach(e => {
-    const cls = e.C === 'Income' ? 'in' : (e.C === 'Expense' ? 'out' : 'tr'), tr_ = document.createElement('tr');
-    tr_.innerHTML = '<td>' + (typeof e.B === 'number' ? PFM.fromSerial(e.B).slice(5) : '?') + '</td><td><span class="tag ' + cls + '">' + (e.C || '?') + '</span> ' + (e.D || '') + '<div class="small">' + (e.H || '') + '</div></td><td class="n">' + (e.I != null ? inr(e.I) : '') + '</td><td><button class="sec" data-e="' + e.row + '">✎</button> <button class="sec" data-d="' + e.row + '">🗑</button></td>';
-    tbl.appendChild(tr_);
+  let list = S.ledger.txns.filter(t => t.accountId === S.hiAcct).filter(t => !mo || String(t.date).slice(0, 7) === mo).filter(t => !q || ((t.description || '') + ' ' + (t.category || '') + ' ' + (t.type || '')).toLowerCase().includes(q));
+  list.sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)));
+  let moneyIn = 0, moneyOut = 0;
+  list.forEach(t => { if (PFMLedger.effect(account.type, t.type) >= 0) moneyIn += t.amount; else moneyOut += t.amount; });
+  $('hiTot').textContent = list.length + ' entries · In ' + inr(moneyIn) + ' · Out ' + inr(moneyOut) + ' · ' + (account.type === 'credit' ? 'Outstanding ' : 'Balance ') + inr(PFMLedger.balance(S.ledger, S.hiAcct));
+  const tbl = $('hiTbl');
+  tbl.replaceChildren();
+  const head = document.createElement('tr');
+  ['Date', 'Details', 'Amount', ''].forEach((label, i) => { const th = node('th', { text: label }); if (i === 2) th.className = 'n'; head.appendChild(th); });
+  tbl.appendChild(head);
+  list.slice(0, 200).forEach(t => {
+    const row = document.createElement('tr');
+    row.appendChild(node('td', { text: t.date ? String(t.date).slice(5) : '?' }));
+    const det = document.createElement('td');
+    const cls = t.type === 'Income' || t.type === 'Refund' || t.type === 'Payment' ? 'in' : (t.type === 'Expense' ? 'out' : 'tr');
+    det.append(node('span', { class: 'tag ' + cls, text: t.type || '?' }), document.createTextNode(' ' + (t.category || '')));
+    det.appendChild(node('div', { class: 'small', text: t.description || '' }));
+    row.appendChild(det);
+    row.appendChild(node('td', { class: 'n', text: inr(t.amount) }));
+    const act = document.createElement('td');
+    const edit = node('button', { type: 'button', class: 'sec', text: '✎', 'aria-label': 'Edit entry' });
+    const del = node('button', { type: 'button', class: 'sec', text: '🗑', 'aria-label': 'Delete entry' });
+    edit.onclick = () => editTxn(t);
+    del.onclick = async () => {
+      const detail = [t.description, t.category, inr(t.amount)].filter(Boolean).join(' · ');
+      const yes = await askConfirm({
+        title: t.transferId ? 'Delete this transfer?' : 'Delete this entry?',
+        body: (t.transferId ? 'This removes both sides of the transfer from the Excel file. ' : 'This removes the entry from the Excel file. ') + detail,
+        ok: 'Delete'
+      });
+      if (!yes) return;
+      try { S.ledger = PFMLedger.deleteTxn(S.ledger, t.id); await persistLedger(); toast('Entry deleted'); histRender(); }
+      catch (err) { toast(err.message, true); }
+    };
+    act.append(edit, document.createTextNode(' '), del);
+    row.appendChild(act);
+    tbl.appendChild(row);
   });
-  tbl.querySelectorAll('[data-e]').forEach(b => b.onclick = () => editRow(k, +b.dataset.e, list));
-  tbl.querySelectorAll('[data-d]').forEach(b => b.onclick = async () => { if (!confirm('Delete this entry (row ' + b.dataset.d + ')? Its cells will be cleared in the workbook.')) return; try { await commit([{ k: 'clearrow', acct: k, row: +b.dataset.d }]); toast('Entry deleted'); histRender(); } catch (e) { toast(e.message, true); } });
 }
 $('hiMonth').oninput = $('hiQ').oninput = histRender;
-function editRow(k, row, list) {
-  const e = list.find(x => x.row === row); if (!e) return;
-  S.acct = k; S.type = e.C || 'Expense'; S.editing = { acct: k, row };
-  showTab('add'); seg('addAcct', accItems(), S.acct, v => { S.acct = v; seg('fType', typeItems(), S.type, setType); });
-  seg('fType', typeItems(), S.type, setType); refreshCats(e.D || '');
-  $('fDate').value = typeof e.B === 'number' ? PFM.fromSerial(e.B) : today(); $('fAmt').value = e.I ?? ''; $('fDesc').value = e.H || ''; $('fSub').value = e.E || ''; $('fRef').value = e.J || ''; $('fTid').value = e.K || ''; $('fNotes').value = e.O || '';
-  fillSel('fPay', S.L.pays, e.L || '', '— method —'); $('fClass').value = e.F || ''; $('fNat').value = e.G || ''; refreshLink(); fillSel('fLink', $('fLink').options.length ? [...$('fLink').options].map(o => o.value).filter(Boolean) : [], e.M || '', '— none —');
-  $('editBanner').textContent = 'Editing row ' + row + ' of ' + nameOf(k) + ' – saving overwrites that row.'; $('editBanner').classList.remove('hide'); $('btnCancelEdit').classList.remove('hide'); $('addTitle').textContent = 'Edit transaction';
+function editTxn(t) {
+  S.acct = t.accountId; S.type = t.type || 'Expense'; S.job = t.job === 'commit' ? 'commit' : 'live'; S.posture = t.posture || 'need'; S.editing = { id: t.id };
+  showTab('add'); initAdd();
+  $('fDate').value = t.date || today(); $('fAmt').value = t.amount ?? ''; $('fDesc').value = t.description || ''; $('fRef').value = t.reference || ''; $('fNotes').value = t.notes || '';
+  fillSel('fPay', S.ledger.categories.methods, t.method || '', '— method —');
+  refreshCats(t.category || '');
+  $('editBanner').textContent = 'Editing this entry. Saving updates the Excel file.'; $('editBanner').classList.remove('hide'); $('btnCancelEdit').classList.remove('hide'); $('addTitle').textContent = 'Edit transaction';
 }
 
 /* ---------- Setup tables ---------- */
@@ -553,28 +1093,54 @@ const SETUPS = () => [
 ];
 let curSetup = 'cards';
 function initSet() {
-  const sl = SETUPS(); const cur = $('setPick').value || curSetup;
-  $('setPick').innerHTML = sl.map(s => '<option value="' + s.id + '">' + s.label + '</option>').join(''); $('setPick').value = cur; setRender();
+  const sl = SETUPS(); const cur = $('setPick').value || curSetup; const pick = $('setPick');
+  pick.replaceChildren();
+  sl.forEach(s => pick.appendChild(node('option', { value: s.id, text: s.label })));
+  pick.value = cur; setRender();
 }
 $('setPick').onchange = () => { curSetup = $('setPick').value; setRender(); };
-function setRender() {
-  if (!S.L) return; const s = SETUPS().find(x => x.id === $('setPick').value) || SETUPS()[0], tbl = $('setTbl'), all = S.L.all; $('setHint').textContent = s.hint || '';
-  const opt = o => o === 'exp' ? S.L.expCats : (o === 'any' ? S.L.expCats.concat(S.L.incCats) : o);
-  const input = (col, ref, v) => {
-    let h;
-    if (col.t === 'sel') { const os = opt(col.opts); h = '<select data-ref="' + ref + '" data-t="sel"><option value=""></option>' + os.map(o => '<option' + (o === v ? ' selected' : '') + '>' + o + '</option>').join('') + (v && !os.includes(v) ? '<option selected>' + v + '</option>' : '') + '</select>'; }
-    else if (col.t === 'date') h = '<input type="date" data-ref="' + ref + '" data-t="date" value="' + (typeof v === 'number' ? PFM.fromSerial(v) : '') + '">';
-    else if (col.t === 'num') h = '<input type="number" step="any" data-ref="' + ref + '" data-t="num" value="' + (v ?? '') + '">';
-    else h = '<input data-ref="' + ref + '" data-t="text" value="' + String(v ?? '').replace(/"/g, '&quot;') + '">';
-    return h;
-  };
-  let html = '';
-  if (s.single) { html = '<tr><th>Item</th><th>Value</th></tr>'; s.items.forEach(([nm, lab, t]) => { const ref = C[nm], v = all[ref]; html += '<tr><td>' + lab + '</td><td>' + input({ t }, ref, v) + '</td></tr>'; }); }
-  else {
-    html = '<tr>' + s.cols.map(c => '<th>' + c.l + '</th>').join('') + '</tr>';
-    for (let i = 0; i < s.n; i++) { const r = s.first + i; html += '<tr>' + s.cols.map(c => { if (c.t === 'ro') return '<td>' + ((c.vals === 'inv' ? S.L.invCats[i] : c.vals[i]) || '') + '</td>'; return '<td>' + input(c, c.c + r, all[c.c + r]) + '</td>'; }).join('') + '</tr>'; }
+function setupControl(col, ref, v) {
+  if (col.t === 'sel') {
+    const sel = node('select', { 'data-ref': ref, 'data-t': 'sel' });
+    sel.appendChild(node('option', { value: '', text: '' }));
+    const vals = (col._opts || []).slice();
+    if (v != null && v !== '' && !vals.some(o => o === v || String(o) === String(v))) vals.push(v);
+    vals.forEach(o => { const opt = node('option', { text: o }); sel.appendChild(opt); if (o === v || String(o) === String(v)) opt.selected = true; });
+    return sel;
   }
-  tbl.innerHTML = html; tbl.dataset.orig = JSON.stringify(Object.fromEntries([...tbl.querySelectorAll('[data-ref]')].map(e => [e.dataset.ref, e.value])));
+  if (col.t === 'date') { const input = node('input', { type: 'date', 'data-ref': ref, 'data-t': 'date' }); if (typeof v === 'number') input.value = PFM.fromSerial(v); return input; }
+  if (col.t === 'num') { const input = node('input', { type: 'number', step: 'any', 'data-ref': ref, 'data-t': 'num' }); input.value = v == null ? '' : String(v); return input; }
+  const input = node('input', { 'data-ref': ref, 'data-t': 'text' }); input.value = v == null ? '' : String(v); return input;
+}
+function setRender() {
+  if (!S.L) return;
+  const s = SETUPS().find(x => x.id === $('setPick').value) || SETUPS()[0], tbl = $('setTbl'), all = S.L.all;
+  $('setHint').textContent = s.hint || '';
+  const opt = o => o === 'exp' ? S.L.expCats : (o === 'any' ? S.L.expCats.concat(S.L.incCats) : (o || []));
+  const td = child => { const cell = document.createElement('td'); cell.appendChild(child); return cell; };
+  tbl.replaceChildren();
+  const head = document.createElement('tr');
+  if (s.single) {
+    head.append(node('th', { text: 'Item' }), node('th', { text: 'Value' }));
+    tbl.appendChild(head);
+    s.items.forEach(([nm, lab, t]) => {
+      const ref = C[nm], tr = document.createElement('tr');
+      tr.append(node('td', { text: lab }), td(setupControl({ t }, ref, all[ref])));
+      tbl.appendChild(tr);
+    });
+  } else {
+    s.cols.forEach(c => head.appendChild(node('th', { text: c.l })));
+    tbl.appendChild(head);
+    for (let i = 0; i < s.n; i++) {
+      const r = s.first + i, tr = document.createElement('tr');
+      s.cols.forEach(c => {
+        if (c.t === 'ro') tr.appendChild(node('td', { text: (c.vals === 'inv' ? S.L.invCats[i] : c.vals[i]) || '' }));
+        else tr.appendChild(td(setupControl(Object.assign({}, c, { _opts: c.t === 'sel' ? opt(c.opts) : [] }), c.c + r, all[c.c + r])));
+      });
+      tbl.appendChild(tr);
+    }
+  }
+  tbl.dataset.orig = JSON.stringify(Object.fromEntries([...tbl.querySelectorAll('[data-ref]')].map(e => [e.dataset.ref, e.value])));
 }
 $('btnSet').onclick = async () => {
   const tbl = $('setTbl'), orig = JSON.parse(tbl.dataset.orig || '{}'), cells = {};
@@ -584,48 +1150,321 @@ $('btnSet').onclick = async () => {
 };
 
 /* ---------- Data tab ---------- */
-$('fileIn').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { toast('Loading…'); await setBase(await f.arrayBuffer(), f.name); S.pending = []; persist(); toast('Workbook loaded ✓'); showTab('add'); } catch (x) { toast('Could not read that file: ' + x.message, true); } };
-$('btnReset').onclick = async () => { if (!confirm('Remove the local copy and any entries not yet synced? (Your Drive/Excel files are not touched.)')) return; await kvDel('base'); S.pending = []; S.buf = S.wb = S.L = null; persist(); status(); toast('Local copy removed'); };
-$('drClient').value = S.drive.client || ''; $('drFile').value = S.drive.file || ''; $('drAuto').checked = S.drive.auto !== false;
-$('btnDrConnect').onclick = async () => {
-  S.drive = { client: $('drClient').value.trim(), file: $('drFile').value.trim(), auto: $('drAuto').checked, on: true };
-  if (!S.drive.client || !fileId()) { S.drive.on = false; persist(); status(); return toast('Enter the Client ID and the Drive file link.', true); }
-  persist(); status(); await syncDrive(true);
+async function loadWorkbookFile(f) {
+  if (!f) return;
+  try {
+    toast('Loading…');
+    const buf = await f.arrayBuffer();
+    let incoming;
+    try { incoming = await bufToLedger(buf); }
+    catch (e) {
+      if (S.ledger) throw e;
+      S.legacyBuf = buf; showTab('home');
+      return toast('That file was not created by this app.', true);
+    }
+    if (S.ledger && S.ledger.accounts && S.ledger.accounts.length) {
+      const preview = PFMLedger.mergePreview(S.ledger, incoming);
+      if (preview.lines.length || preview.onlyFileAccounts.length || preview.onlyDeviceAccounts.length) {
+        S.merge = { incoming: incoming, name: f.name, preview: preview };
+        showTab('data'); renderMerge();
+        return toast('This file and this device disagree. Choose each line.');
+      }
+    }
+    if (S.buf) await saveBackup('before load');
+    S.pending = []; S.meta.offlineEdits = true; S.conflict = null;
+    await setBase(buf, f.name);
+    toast('Workbook loaded on this device ✓');
+    showTab('month');
+  } catch (x) { toast('Could not read that file: ' + (x.message || 'unknown error'), true); }
+}
+$('fileIn').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; await loadWorkbookFile(f); };
+$('fileRestore').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; await loadWorkbookFile(f); };
+$('btnBackup').onclick = async () => { if (!S.buf) return toast('Load a workbook before backing up.', true); try { await saveBackup('manual'); toast('Backup saved on this device.'); } catch (e) { toast(e.message, true); } };
+$('btnBackupDl').onclick = () => { if (!S.buf) return toast('Load a workbook before downloading a backup.', true); downloadBuf(S.buf, backupFilename(new Date())); toast('Backup file downloaded from this device.'); };
+$('btnReset').onclick = async () => {
+  if (!await askConfirm({ title: 'Remove the working copy?', body: 'Entries that are not on Drive yet will be removed from this device. On-device backups are kept. Drive itself is not changed.', ok: 'Remove' })) return;
+  try {
+    if (S.buf) await saveBackup('before forget');
+    await kvDel('base'); await kvDel('ledger');
+    S.pending = []; S.buf = S.wb = S.L = S.ledger = S.legacyBuf = null; S.meta.offlineEdits = false; S.meta.localAhead = false; S.conflict = null;
+    persist(); status(); await renderBackups();
+    toast('Working copy removed. Backups on this device were kept.');
+  } catch (e) { toast(e.message || 'Could not remove the local copy.', true); }
 };
-$('btnDrOff').onclick = () => { S.drive.on = false; persist(); status(); toast('Drive sync turned off – working locally.'); };
+$('drClient').value = S.drive.client || ''; $('drFile').value = S.drive.file || ''; $('drKey').value = S.drive.key || ''; $('drAuto').checked = S.drive.auto !== false;
+$('btnDrPick').onclick = async () => { try { await chooseDriveFile(); } catch (e) { toast(e.message || 'Could not open Google Drive.', true); } };
+$('btnDrConnect').onclick = async () => {
+  readDriveForm();
+  if (!S.drive.client || !fileId()) { S.drive.on = false; persist(); status(); return toast('Enter the Client ID and choose a Drive file (or paste its link).', true); }
+  if (!S.drive.client.endsWith('.apps.googleusercontent.com')) { S.drive.on = false; persist(); status(); return toast('That Client ID should end in .apps.googleusercontent.com.', true); }
+  S.drive.on = true; dropToken(); persist(); status(); await syncDrive(true);
+};
+$('btnDrOff').onclick = () => {
+  S.drive.on = false; const tok = S.tok; hideConflict(); dropToken();
+  if (tok && window.google && google.accounts && google.accounts.oauth2 && google.accounts.oauth2.revoke) { try { google.accounts.oauth2.revoke(tok, function () {}); } catch (e) {} }
+  persist(); status(); toast('Drive sync turned off. This device keeps working locally, and the sign-in token was cleared.');
+};
+['drClient', 'drFile', 'drKey'].forEach(id => $(id).addEventListener('change', () => { readDriveForm(); persist(); }));
 $('drAuto').onchange = () => { S.drive.auto = $('drAuto').checked; persist(); };
 $('btnSync').onclick = () => syncDrive(true);
 $('btnDl').onclick = async () => {
-  if (!S.wb) return toast('No workbook loaded yet.', true);
-  if (driveOn()) { await syncDrive(true); if (S.pending.length) return toast('Sync did not finish – download cancelled so you do not get an old copy.', true); }
-  await enqueue(async () => {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([S.buf], { type: MIME }));
-    a.download = 'Personal_Finance_Manager.xlsx'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-  });
-  toast('Downloaded – open it in Excel to see the updated totals.');
+  if (!S.buf) return toast('Create your ledger before downloading.', true);
+  if (driveOn() && S.ledger) { await syncDrive(true); if (S.conflict || S.meta.localAhead || S.meta.offlineEdits) return toast('Sync did not finish. Use Download backup file on the Data tab to save this device’s copy.', true); }
+  downloadBuf(S.buf, S.meta.name || 'Expense_Manager.xlsx');
+  toast('Downloaded. Open it in Excel to see each account on its own sheet.');
 };
 
 /* ---------- tabs ---------- */
 function showTab(t) {
-  ['add', 'tr', 'me', 'hist', 'set', 'data'].forEach(x => $('t-' + x).classList.toggle('hide', x !== t));
+  if (t !== 'home' && t !== 'data' && !S.ledger) { toast('Create your ledger, or open an Excel file this app generated.', true); t = 'home'; }
+  ['home', 'month', 'add', 'tr', 'hist', 'accts', 'data'].forEach(x => { const el = $('t-' + x); if (el) el.classList.toggle('hide', x !== t); });
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  if (t === 'tr') initTr(); if (t === 'me') initMe(); if (t === 'hist') histRender(); if (t === 'set') initSet(); if (t === 'add') initAdd();
+  if (t === 'home') { renderHome(); renderLegacy(); }
+  if (t === 'month') renderMonth();
+  if (t === 'tr') initTr(); if (t === 'hist') histRender(); if (t === 'add') initAdd(); if (t === 'accts') renderAccounts();
+  if (t === 'data') { renderBackups(); renderMerge(); if (S.conflict) showConflict(); }
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => showTab(b.dataset.t));
-function refreshAll() { status(); initAdd(); if (!$('t-tr').classList.contains('hide')) initTr(); if (!$('t-me').classList.contains('hide')) initMe(); if (!$('t-set').classList.contains('hide')) setRender(); }
+function refreshAll() { status(); renderHome(); if (!$('t-month').classList.contains('hide')) renderMonth(); if (!$('t-add').classList.contains('hide')) initAdd(); if (!$('t-tr').classList.contains('hide')) initTr(); if (!$('t-hist').classList.contains('hide')) histRender(); if (!$('t-accts').classList.contains('hide')) renderAccounts(); }
+
+/* ---------- ledger home ---------- */
+let homeDraft = [{ name: '', type: 'savings', opening: '', openingDate: '', creditLimit: '', statementDay: '', dueDay: '' }];
+function renderHome() {
+  const host = $('homeAccounts'); if (!host) return;
+  const intro = $('homeIntro'), createBtn = $('btnCreateLedger'), addBtn = $('btnAddAcctRow');
+  if (S.ledger) {
+    const accounts = S.ledger.accounts.length, entries = S.ledger.txns.length;
+    host.replaceChildren(node('p', { text: 'This device has a ledger with ' + accounts + ' account' + (accounts === 1 ? '' : 's') + ' and ' + entries + ' entr' + (entries === 1 ? 'y' : 'ies') + '. Add another account on the Accounts tab, or open a different Excel file below.' }));
+    if (intro) intro.classList.add('hide'); if (createBtn) createBtn.classList.add('hide'); if (addBtn) addBtn.classList.add('hide');
+    return;
+  }
+  if (intro) intro.classList.remove('hide'); if (createBtn) createBtn.classList.remove('hide'); if (addBtn) addBtn.classList.remove('hide');
+  host.replaceChildren();
+  homeDraft.forEach((row, index) => {
+    const box = node('div', { class: 'acct-row' });
+    const name = node('input', { placeholder: 'Account name, e.g. SBI Savings' }); name.value = row.name; name.oninput = () => { row.name = name.value; };
+    const type = document.createElement('select');
+    [['savings', 'Savings'], ['current', 'Current'], ['credit', 'Credit card']].forEach(([v, l]) => type.appendChild(node('option', { value: v, text: l })));
+    type.value = row.type; type.onchange = () => { row.type = type.value; renderHome(); };
+    const opening = node('input', { type: 'number', step: '0.01' }); opening.value = row.opening; opening.oninput = () => { row.opening = opening.value; };
+    box.append(node('label', { text: 'Account ' + (index + 1) }), name, node('label', { text: 'Type' }), type, node('label', { text: row.type === 'credit' ? 'Opening outstanding (₹)' : 'Opening balance (₹)' }), opening);
+    if (row.type === 'credit') {
+      const limit = node('input', { type: 'number', step: '0.01' }); limit.value = row.creditLimit; limit.oninput = () => { row.creditLimit = limit.value; };
+      const st = node('input', { type: 'number', min: '1', max: '31' }); st.value = row.statementDay; st.oninput = () => { row.statementDay = st.value; };
+      const due = node('input', { type: 'number', min: '1', max: '31' }); due.value = row.dueDay; due.oninput = () => { row.dueDay = due.value; };
+      box.append(node('label', { text: 'Credit limit (₹)' }), limit, node('label', { text: 'Statement day' }), st, node('label', { text: 'Payment due day' }), due);
+    }
+    const asOf = node('input', { type: 'date' }); asOf.value = row.openingDate || today(); asOf.oninput = () => { row.openingDate = asOf.value; };
+    box.append(node('label', { text: 'This balance was true on' }), asOf);
+    if (homeDraft.length > 1) { const rm = node('button', { type: 'button', class: 'sec', text: 'Remove' }); rm.onclick = () => { homeDraft.splice(index, 1); renderHome(); }; box.appendChild(rm); }
+    host.appendChild(box);
+  });
+}
+function renderLegacy() {
+  const box = $('legacyBox'); if (!box) return;
+  box.replaceChildren();
+  if (!S.legacyBuf || S.ledger) { box.classList.add('hide'); return; }
+  box.classList.remove('hide');
+  box.appendChild(node('p', { text: 'This device still has the older fixed workbook. It is no longer the template. Download it if you want to keep it, then create your own ledger.' }));
+  const btn = node('button', { type: 'button', class: 'sec', text: 'Download the older workbook' });
+  btn.onclick = () => downloadBuf(S.legacyBuf, 'Older_Personal_Finance_Manager.xlsx');
+  box.appendChild(btn);
+}
+function renderAccounts() {
+  const host = $('acctList'); if (!host) return;
+  host.replaceChildren();
+  if (!S.ledger) { host.appendChild(node('p', { class: 'hint', text: 'Create a ledger on the Start tab first.' })); return; }
+  S.ledger.accounts.forEach(a => {
+    const row = node('div', { class: 'acct-row' });
+    const kind = a.type === 'credit' ? 'Credit card' : (a.type === 'current' ? 'Current' : 'Savings');
+    row.append(node('div', { class: 'small', text: a.name + ' · ' + kind + ' · ' + (a.type === 'credit' ? 'Outstanding ' : 'Balance ') + inr(PFMLedger.balance(S.ledger, a.id)) }));
+    if (a.type === 'credit') {
+      const cycle = PFMLedger.cardCycle(S.ledger, a.id, today());
+      if (cycle) {
+        row.appendChild(node('p', { class: 'hint', text: 'Next bill ' + inr(cycle.amountDue) + '. Pay before ' + cycle.dueDate + ' (' + cycle.daysUntilDue + ' days). ' + (cycle.utilization == null ? 'Set a credit limit to see how much of it is used.' : cycle.utilization + '% of the limit is used.') }));
+        const pay = node('button', { type: 'button', text: 'Pay this cycle' });
+        pay.onclick = () => {
+          const source = S.ledger.accounts.find(x => x.type !== 'credit') || S.ledger.accounts.find(x => x.id !== a.id);
+          if (!source || source.id === a.id) return toast('Add the account the payment will come from.', true);
+          S.pay = { from: source.name, to: a.name, amount: cycle.amountDue, description: 'Card bill' };
+          showTab('tr');
+        };
+        row.appendChild(pay);
+      }
+    }
+    const gap = PFMLedger.gap(S.ledger, a.id);
+    row.appendChild(node('p', { class: 'hint', text: a.checkpointDate && gap != null ? ('Statement ' + a.checkpointDate + ' shows ' + inr(a.checkpointBalance) + '. The book differs by ' + inr(gap) + '.') : 'Record the balance from the bank or the card app.' }));
+    const date = node('input', { type: 'date' }); date.value = a.checkpointDate || today();
+    const bal = node('input', { type: 'number', step: '0.01' }); if (a.checkpointBalance != null) bal.value = a.checkpointBalance;
+    const cnote = node('input', { placeholder: 'Passbook, card app…' }); cnote.value = a.checkpointNote || '';
+    const saveCk = node('button', { type: 'button', class: 'sec', text: 'Save statement balance' });
+    saveCk.onclick = async () => {
+      try { S.ledger = PFMLedger.setCheckpoint(S.ledger, a.id, { date: date.value, balance: bal.value, note: cnote.value }); await persistLedger(); toast('Statement balance saved.'); renderAccounts(); }
+      catch (e) { toast(e.message, true); }
+    };
+    row.append(node('label', { text: 'Statement date' }), date, node('label', { text: a.type === 'credit' ? 'Statement outstanding (₹)' : 'Statement balance (₹)' }), bal, node('label', { text: 'Note' }), cnote, saveCk);
+    const rm = node('button', { type: 'button', class: 'sec', text: 'Remove' });
+    rm.onclick = async () => {
+      if (S.ledger.accounts.length === 1) return toast('The file needs at least one account.', true);
+      const yes = await askConfirm({ title: 'Remove ' + a.name + '?', body: 'This removes the account and its entries from the Excel file. A transfer that uses this account is removed from both accounts.', ok: 'Remove account' });
+      if (!yes) return;
+      try { S.ledger = PFMLedger.removeAccount(S.ledger, a.id); await persistLedger(); toast(a.name + ' removed.'); renderAccounts(); }
+      catch (e) { toast(e.message, true); }
+    };
+    row.appendChild(rm); host.appendChild(row);
+  });
+}
+function toggleNewAccount() {
+  const credit = $('acctType').value === 'credit';
+  $('acctCredit').classList.toggle('hide', !credit);
+  $('acctOpenLbl').textContent = credit ? 'Opening outstanding (₹)' : 'Opening balance (₹)';
+}
+$('acctType').onchange = toggleNewAccount;
+$('btnAddAcctRow').onclick = () => { homeDraft.push({ name: '', type: 'savings', opening: '', openingDate: '', creditLimit: '', statementDay: '', dueDay: '' }); renderHome(); };
+$('btnCreateLedger').onclick = async () => {
+  try {
+    const rows = [...$('homeAccounts').querySelectorAll('.acct-row')].map(box => {
+      const inputs = [...box.querySelectorAll('input')];
+      const type = box.querySelector('select').value;
+      const account = { name: inputs[0].value, type: type, opening: inputs[1].value, openingDate: inputs[inputs.length - 1].value };
+      if (type === 'credit') { account.creditLimit = inputs[2].value; account.statementDay = inputs[3].value; account.dueDay = inputs[4].value; }
+      return account;
+    });
+    const model = PFMLedger.createLedger(rows);
+    if (S.buf) await saveBackup('before new ledger');
+    await adoptLedger(model, 'Expense_Manager.xlsx');
+    toast('Excel ledger created ✓'); showTab('add');
+  } catch (e) { toast(e.message, true); }
+};
+$('homeFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; await loadWorkbookFile(f); };
+$('btnAcctAdd').onclick = async () => {
+  if (!S.ledger) return toast('Create a ledger on the Start tab first.', true);
+  try {
+    S.ledger = PFMLedger.addAccount(S.ledger, { name: $('acctName').value, type: $('acctType').value, opening: $('acctOpen').value, openingDate: $('acctAsOf').value, creditLimit: $('acctLimit').value, statementDay: $('acctStmt').value, dueDay: $('acctDue').value });
+    await persistLedger();
+    $('acctName').value = ''; $('acctOpen').value = ''; $('acctLimit').value = ''; $('acctStmt').value = ''; $('acctDue').value = '';
+    toast('Account added. Download Excel to take the new sheet with you.'); renderAccounts();
+  } catch (e) { toast(e.message, true); }
+};
+
+function figList(host, rows) {
+  host.replaceChildren();
+  rows.forEach(pair => {
+    const line = node('div', { class: 'bak' });
+    line.append(node('div', { text: pair[0] }), node('div', { text: pair[1] }));
+    host.appendChild(line);
+  });
+}
+function renderHoldings() {
+  const host = $('holdList'); if (!host) return;
+  host.replaceChildren();
+  const list = (S.ledger && S.ledger.holdings) || [];
+  if (!list.length) host.appendChild(node('p', { class: 'hint', text: 'Nothing recorded beyond the accounts above.' }));
+  list.forEach(h => {
+    const age = PFMLedger.holdingAge(h, today());
+    const row = node('div', { class: 'bak' });
+    row.appendChild(node('div', { class: 'small', text: h.name + ' · ' + (h.kind === 'loan' ? 'Owed ' : '') + inr(h.amount) + ' · ' + (h.asOf || 'no date') + (age.stale ? ' · stale' : '') }));
+    const rm = node('button', { type: 'button', class: 'sec', text: 'Remove' });
+    rm.onclick = async () => {
+      const yes = await askConfirm({ title: 'Remove ' + h.name + '?', body: 'This removes the amount from the net position. It does not delete bank entries.', ok: 'Remove' });
+      if (!yes) return;
+      S.ledger = PFMLedger.removeHolding(S.ledger, h.id); await persistLedger(); renderMonth();
+    };
+    row.appendChild(rm); host.appendChild(row);
+  });
+}
+function renderMonth() {
+  if (!S.ledger || !$('monthPick')) return;
+  if (!$('monthPick').value) $('monthPick').value = today().slice(0, 7);
+  if (!$('holdDate').value) $('holdDate').value = today();
+  if (document.activeElement !== $('keepTarget') && S.ledger.keepTarget != null) $('keepTarget').value = S.ledger.keepTarget;
+  const range = PFMLedger.monthRange($('monthPick').value);
+  const v = PFMLedger.verdict(S.ledger, range.from, range.to);
+  let sentence = 'You kept ' + inr(v.kept) + '. ' + inr(v.want) + ' of what you lived on was a want.';
+  if (v.keepTarget != null) sentence += v.kept + 0.001 >= v.keepTarget ? ' That meets what you intended to keep.' : ' That is short of what you intended to keep.';
+  $('monthSentence').textContent = sentence;
+  figList($('monthFigs'), [['Came in', inr(v.cameIn)], ['Needs', inr(v.need)], ['Wants', inr(v.want)], ['EMI, SIP, premium, tax', inr(v.committed)], ['EMI', inr(v.commits.EMI)], ['SIP', inr(v.commits.SIP)], ['Premium', inr(v.commits.Premium)], ['Tax', inr(v.commits.Tax)], ['Moved between accounts', inr(v.moved)], ['Kept', inr(v.kept)]]);
+  const fy = PFMLedger.fyRange(PFMLedger.fyStartYear(range.to));
+  const yv = PFMLedger.verdict(S.ledger, fy.from, fy.to);
+  $('fySentence').textContent = fy.label + ': you kept ' + inr(yv.kept) + '. ' + inr(yv.want) + ' of what you lived on was a want.';
+  figList($('fyFigs'), [['Came in', inr(yv.cameIn)], ['Everyday spending', inr(yv.lived)], ['EMI, SIP, premium, tax', inr(yv.committed)], ['Kept', inr(yv.kept)]]);
+  const net = PFMLedger.netPosition(S.ledger);
+  figList($('netFigs'), [['Cash and current accounts', inr(net.cash)], ['Card outstanding', inr(net.cards)], ['Holdings', inr(net.assets)], ['Loans still owed', inr(net.loans)], ['Net', inr(net.net)]]);
+  renderHoldings();
+}
+$('monthPick').oninput = renderMonth;
+$('btnKeep').onclick = async () => {
+  if (!S.ledger) return toast('Create your ledger on the Start tab first.', true);
+  try { S.ledger = PFMLedger.setKeepTarget(S.ledger, $('keepTarget').value); await persistLedger(); toast('Saved what you intend to keep.'); renderMonth(); }
+  catch (e) { toast(e.message, true); }
+};
+$('btnHold').onclick = async () => {
+  if (!S.ledger) return toast('Create your ledger on the Start tab first.', true);
+  try {
+    S.ledger = PFMLedger.addHolding(S.ledger, { name: $('holdName').value, kind: $('holdKind').value, amount: $('holdAmt').value, asOf: $('holdDate').value });
+    await persistLedger();
+    $('holdName').value = ''; $('holdAmt').value = '';
+    toast('Amount saved.'); renderMonth();
+  } catch (e) { toast(e.message, true); }
+};
+function renderMerge() {
+  const box = $('mergeBox'); if (!box) return;
+  if (!S.merge) { box.classList.add('hide'); box.replaceChildren(); return; }
+  box.classList.remove('hide');
+  box.replaceChildren();
+  box.appendChild(node('h2', { text: 'This file disagrees with this device' }));
+  box.appendChild(node('p', { class: 'hint', text: 'Choose what happens to each line. Nothing changes until you apply.' }));
+  const choices = {};
+  S.merge.preview.lines.forEach(line => {
+    const row = node('div', { class: 'acct-row' });
+    const sample = line.incoming || line.local;
+    const kind = line.kind === 'file' ? 'Only in the file' : (line.kind === 'device' ? 'Only on this device' : 'Amount or text changed');
+    const detail = line.kind === 'changed' ? (inr(line.local.amount) + ' on this device, ' + inr(line.incoming.amount) + ' in the file') : inr(sample.amount);
+    row.appendChild(node('div', { class: 'small', text: kind + ' · ' + (sample.date || '') + ' · ' + (sample.description || sample.category || sample.type) + ' · ' + detail }));
+    const keepFile = node('button', { type: 'button', class: 'sec', text: 'Keep file' });
+    const keepDevice = node('button', { type: 'button', class: 'sec', text: 'Keep device' });
+    const drop = node('button', { type: 'button', class: 'sec', text: 'Drop' });
+    const mark = (which, btn) => { choices[line.id] = which; [keepFile, keepDevice, drop].forEach(b => b.classList.toggle('on', b === btn)); };
+    keepFile.onclick = () => mark('file', keepFile);
+    keepDevice.onclick = () => mark('device', keepDevice);
+    drop.onclick = () => mark('drop', drop);
+    if (line.kind === 'file') { keepDevice.disabled = true; mark('file', keepFile); }
+    else if (line.kind === 'device') { keepFile.disabled = true; mark('device', keepDevice); }
+    else mark('device', keepDevice);
+    row.append(keepFile, keepDevice, drop);
+    box.appendChild(row);
+  });
+  if (S.merge.preview.onlyFileAccounts.length) box.appendChild(node('p', { class: 'hint', text: 'The file also has accounts that will be added: ' + S.merge.preview.onlyFileAccounts.map(a => a.name).join(', ') + '.' }));
+  const apply = node('button', { type: 'button', text: 'Apply these choices' });
+  const cancel = node('button', { type: 'button', class: 'sec', text: 'Keep this device unchanged' });
+  apply.onclick = async () => {
+    try {
+      if (S.buf) await saveBackup('before merge');
+      S.ledger = PFMLedger.applyMerge(S.ledger, S.merge.incoming, { lines: choices, takeFileAccounts: true });
+      S.merge = null; await persistLedger(); renderMerge(); toast('Lines merged into this device.'); showTab('month');
+    } catch (e) { toast(e.message, true); }
+  };
+  cancel.onclick = () => { S.merge = null; renderMerge(); toast('Kept this device unchanged.'); };
+  box.append(apply, cancel);
+}
 
 /* ---------- start ---------- */
 (async function start() {
-  status(); $('fDate').value = today(); initAdd();
+  status(); $('fDate').value = today(); renderHome();
+  const cached = await kvGet('ledger');
   const buf = await kvGet('base');
-  if (buf) { try { await setBase(buf, S.meta.name, false); } catch (e) { toast('Saved copy could not be read: ' + e.message, true); } }
-  else {
-    try { const r = await fetch('Personal_Finance_Manager.xlsx'); if (r.ok) { await setBase(await r.arrayBuffer(), 'Personal_Finance_Manager.xlsx'); toast('Workbook loaded from this site ✓'); } else throw 0; }
-    catch (e) { showTab('data'); toast('Load your Excel workbook (or connect Google Drive) to begin.'); }
-  }
-  if (driveOn() && S.pending.length && S.drive.auto) schedule();
-  window.PFMApp = { S, commit, showTab };
+  if (cached && cached.accounts && cached.accounts.length) {
+    S.ledger = cached;
+    S.buf = buf || await ledgerToBuf(cached);
+    if (!buf) await kvSet('base', S.buf);
+    refreshAll(); showTab('add');
+  } else if (buf) {
+    try { await setBase(buf, S.meta.name, false); showTab('add'); }
+    catch (e) { S.legacyBuf = buf; showTab('home'); toast('The saved workbook is the older fixed file. Create your own ledger to continue.'); }
+  } else showTab('home');
+  if (driveOn() && (S.meta.localAhead || S.pending.length) && S.drive.auto && !S.conflict) schedule();
+  window.PFMApp = { S, showTab };
 })();
 })();
 </script>

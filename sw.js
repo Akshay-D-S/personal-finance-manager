@@ -1,6 +1,6 @@
 /* Caches only the app shell so the page opens offline. Never caches Google calls or your Excel file. */
-const CACHE = 'pfm-shell-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'pfm-shell-v3';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './src/drive-policy.js', './src/ledger.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
